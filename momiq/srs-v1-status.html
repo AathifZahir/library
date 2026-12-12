@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MomIQ SRS v1 status</title>
+<meta name="claude:search" content="Implementation status of the MomIQ Phase 1 requirements from SRS v1. Opens with summary metrics and a bar of all requirements by status, then bars per feature area, the features not built, a filterable table of partly done items, and data, infrastructure and security gaps. A project status report or requirements coverage scorecard in pink brand colours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16101a);--ink:light-dark(#241a27,#f3eaf0);--mute:light-dark(#6b5d6a,#b8a8b6);--line:light-dark(#eadfe6,#3a2c39);--pink:#d45d84;--plum:light-dark(#3b1830,#2a1023);--done:light-dark(#2f7d5b,#5cc196);--part:light-dark(#e0a020,#f0bb4a);--miss:#d43a4f;--nc:light-dark(#b9adb7,#6a5d68);--soft:light-dark(#fbeef3,#24161f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--plum);color:#fff}
+header p{color:#f2dbe6;max-width:70ch;margin:.6em 0 0}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 .4em;font-weight:800}
+h3{font-size:18px;margin:0 0 .3em}
+.kicker{color:#f6b6cc;font-weight:600;margin:0 0 .6em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+.fig{background:rgba(255,255,255,.07);border-radius:14px;padding:16px 18px}
+.fig b{display:block;font-size:clamp(34px,4.4vw,48px);line-height:1;font-weight:800}
+.fig span{display:block;margin-top:6px;color:#f2dbe6;font-size:14px}
+.fig i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.big{display:flex;height:46px;border-radius:12px;overflow:hidden;margin-top:24px;gap:2px}
+.big div{display:flex;align-items:center;padding:0 12px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;color:#1a0f17}
+.note{font-size:14px;color:#f2dbe6;margin-top:10px}
+.callout{background:var(--pink);color:#fff}
+.callout .wrap{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+.callout b{font-size:clamp(48px,8vw,88px);line-height:1;font-weight:800}
+.callout p{margin:0;font-size:17px;max-width:62ch}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--soft);font-weight:600;font-size:14px}
+nav a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.lead{color:var(--mute);max-width:70ch;margin:0 0 20px}
+.areas{display:grid;gap:10px}
+.ar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 64px;gap:12px;align-items:center}
+.ar .lab{font-weight:600;font-size:15px}
+.ar .bar{display:flex;height:22px;border-radius:6px;overflow:hidden;gap:2px;background:var(--soft)}
+.ar .n{font-size:14px;color:var(--mute);text-align:right;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 18px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media(max-width:560px){.ar{grid-template-columns:minmax(0,1fr) 56px}.ar .bar{grid-column:1/-1;grid-row:2}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.card .id{font-size:13px;font-weight:700;color:var(--miss)}
+.card p{margin:.3em 0 0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);margin:8px 6px 0 0}
+.tag.v21{background:var(--part);color:#1a0f17}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;white-space:nowrap}
+td .ar2{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.w{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;margin:0 4px 4px 0;white-space:nowrap}
+.w.App{background:#fbd6e5;color:#7a1f45}.w.API{background:#cce3fd;color:#123e73}.w.Admin{background:#e4deff;color:#3c2a8a}.w.Website{background:#caecc8;color:#1c5a2a}.w.Infra{background:#f7d9ca;color:#7a3a14}.w.Confirm{background:#e0e0e0;color:#333}
+.alt{background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(20px,4vw,48px)}
+ul{padding-left:1.2em;margin:.4em 0}li{margin:.35em 0}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+<p class="kicker">MomIQ Phase 1 · SRS v1 (v0.1, 12 Oct 2026) · status on 13 Dec 2026</p>
+<h1>59 of 114 Phase 1 requirements are fully done. Most of the rest are waiting on the mobile app.</h1>
+<p>Almost all of v1 is covered by the server and admin portal. Most open items are already working there and only need the app screen or the app's connection to the server.</p>
+<div class="figs" id="figs"></div>
+<div class="big" id="big" role="img" aria-label="114 requirements: 59 done, 48 partly done, 5 not built, 2 not code"></div>
+<p class="note">A requirement counts as done only when every part it needs works: server, admin portal and mobile app. Three Phase 2 rows (FR-PRO-06, FR-NOT-07, FR-ADM-12) are left out.</p>
+</div>
+</header>
+
+<section class="band callout">
+<div class="wrap">
+<b>38</b>
+<p>of the 53 open requirements need mobile app work, and for most of them the server side is already done. Examples: push registration, notification settings, Report button, account deletion, re-consent, editing children, and the pregnancy tracker using admin content.</p>
+</div>
+</section>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#areas">By area</a><a href="#missing">Not built</a><a href="#partial">Partly done</a><a href="#platform">Data, infrastructure, security</a><a href="#notes">Notes</a>
+</nav>
+
+<section class="band" id="areas">
+<div class="wrap">
+<h2>Pregnancy tracker, privacy and account have the most open work</h2>
+<p class="lead">Every Phase 1 requirement, by feature area.</p>
+<div class="legend"><span><i style="background:var(--done)"></i>Done</span><span><i style="background:var(--part)"></i>Partly done</span><span><i style="background:var(--miss)"></i>Not built</span><span><i style="background:var(--nc)"></i>Not code (content)</span></div>
+<div class="areas" id="arealist"></div>
+</div>
+</section>
+
+<section class="band alt" id="missing">
+<div class="wrap">
+<h2>Five requirements are not built at all</h2>
+<p class="lead">One more feature is missing inside a requirement counted as partly done: the leaderboard (FR-GAM-04).</p>
+<div class="cards" id="cards"></div>
+</div>
+</section>
+
+<section class="band" id="partial">
+<div class="wrap">
+<h2>48 requirements are partly done</h2>
+<p class="lead">What is still missing for each one, and which part of the platform needs the work. Filter by part:</p>
+<div class="chips" id="chips"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Req.</th><th>What is missing</th><th>Needs work in</th></tr></thead><tbody id="ptab"></tbody></table></div>
+</div>
+</section>
+
+<section class="band alt" id="platform">
+<div class="wrap">
+<h2>18 data, infrastructure and security items are open</h2>
+<p class="lead">These come from the data model, non-functional and security sections of v1. Backups and monitoring are planned with the move to AWS.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Ref.</th><th>Item</th><th>What is missing</th></tr></thead><tbody id="ntab"></tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="notes">
+<div class="wrap two">
+<div>
+<h2>What can't be confirmed from code</h2>
+<ul>
+<li><b>Policy and legal text</b> (FR-ACC-07, FR-ENF-10, NFR-17, SEC-11, SEC-17): written by the client or legal. The admin portal can already publish documents.</li>
+<li><b>Performance, availability and load targets</b> (NFR-01, 02, 05, 09, 11): need live testing.</li>
+<li><b>Separate admin domain</b> (FR-ADM-11): the portal is built for it. DNS is set up in hosting and wasn't checked here.</li>
+</ul>
+</div>
+<div>
+<h2>How this was checked</h2>
+<ul>
+<li>The server (API) and admin portal were checked as of 5 Dec 2026, and the mobile app's main branch as of 26 Nov 2026. The SRS v1 copy matches the shared Google Doc.</li>
+<li>An unmerged app branch from 3 Dec adds push registration and a working account-deletion screen. Once merged, it closes part of FR-NOT-01 and FR-ACC-05. It isn't counted here.</li>
+<li>Scheduled jobs (weekly pregnancy notices, reminders) are built but paused until the AWS move.</li>
+<li>v2.1 changes some of these items: one-step sign-up with NIC, full address, two consents, and Quote of the Day removed. Current work follows v2.1.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<footer class="band alt"><div class="wrap">MomIQ Phase 1 · SRS v1 implementation status · prepared 13 Dec 2026</div></footer>
+
+<script>
+{
+const C={d:'var(--done)',p:'var(--part)',m:'var(--miss)',n:'var(--nc)'};
+const T={d:59,p:48,m:5,n:2},N=114;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct=v=>Math.round(v/N*100)+'%';
+document.getElementById('figs').innerHTML=[['d','Done'],['p','Partly done'],['m','Not built'],['n','Not code']].map(([k,l])=>`<div class="fig"><b>${T[k]}</b><span><i style="background:${C[k]}"></i>${l} · ${pct(T[k])}</span></div>`).join('');
+document.getElementById('big').innerHTML=['d','p','m','n'].map(k=>`<div style="flex:${T[k]};background:${C[k]}">${T[k]>4?T[k]:''}</div>`).join('');
+
+const A=[['Registration',6,3,2,0],['Profile',5,4,0,0],['Verification',8,3,0,0],['Account settings',2,4,0,1],['Privacy and consent',1,4,0,0],['Forum',7,5,0,0],['Search',1,2,0,0],['Content',4,1,1,0],['Quizzes and polls',4,1,0,0],['Pregnancy tracker',0,8,1,0],['Points and levels',4,2,0,0],['Moderation',5,3,1,1],['Notifications',2,4,0,0],['Admin portal',7,4,0,0],['Website and brand',3,0,0,0]];
+document.getElementById('arealist').innerHTML=A.map(([l,d,p,m,n])=>{const t=d+p+m+n;return `<div class="ar"><span class="lab">${l}</span><div class="bar" title="${d} done, ${p} partly done, ${m} not built, ${n} not code">${[[d,'d'],[p,'p'],[m,'m'],[n,'n']].filter(x=>x[0]).map(([v,k])=>`<div style="flex:${v};background:${C[k]}"></div>`).join('')}</div><span class="n">${d} of ${t}</span></div>`}).join('');
+
+const M=[['FR-PRG-05','Symptom and health log','No way to log symptoms or personal health notes anywhere.','Still required in v2.1'],['FR-REG-07','Biometric login','No fingerprint or face login in the app. The Settings switch shows a "not available" message.',''],['FR-REG-11','Launch screen wording','The screen says "Weekly quizzes". v1 asks for "polls and expert guides".',''],['FR-CNT-05','Quote of the Day','Not built in the server, admin portal or app.','Dropped in v2.1'],['FR-ENF-06','Automatic report escalation','No automatic flag or escalation when one member is reported many times in a week.','Still required in v2.1']];
+document.getElementById('cards').innerHTML=M.map(([id,t,g,v])=>`<div class="card"><div class="id">${esc(id)}</div><h3>${esc(t)}</h3><p>${esc(g)}</p>${v?`<span class="tag${v.startsWith('Dropped')?' v21':''}">${esc(v)}</span>`:''}</div>`).join('');
+
+const P=[
+['FR-REG-04','Registration','Sri Lanka only: the +94 check works. Missing: VPN/proxy handling, a log of blocked attempts, and an app-store region limit.','API'],
+['FR-REG-05','Registration','Built as a single sign-up that requires an NIC. This follows v2.1, not v1\'s basic account first.','API App'],
+['FR-REG-09','Registration','The server can sign a member out of all devices. The app doesn\'t offer that choice.','App'],
+['FR-PRO-04','Profile','Admins can add extra profile questions, but the app never shows them.','App'],
+['FR-PRO-05','Profile','The server works out the child age group (infant to teen). The app doesn\'t show it.','App'],
+['FR-PRO-07','Profile','District and city are stored. Whether the full v1 location levels are covered still needs confirming.','Confirm'],
+['FR-PRO-09','Profile','The app has no screen to edit or remove a child or change pregnancy status later. The server supports it.','App'],
+['FR-VER-01','Verification','The app has no way to start verification after sign-up.','App'],
+['FR-VER-06','Verification','There is no separate "flag" action for admins, and the app has no resubmit screen.','Admin App'],
+['FR-VER-10','Verification','The verification statuses differ slightly from the v1 list.','API'],
+['FR-ACC-01','Account settings','Notification switches don\'t save to the server, the biometric switch is a placeholder, and family settings are static.','App'],
+['FR-ACC-04','Account settings','The server handles deactivation, the grace period and reminders. The app has no deactivate screen.','App'],
+['FR-ACC-05','Account settings','The server needs a password and an exit survey before deleting. The app\'s delete screen doesn\'t call the server yet.','App'],
+['FR-ACC-06','Account settings','The server anonymises deleted accounts, but members can\'t reach it from the app yet.','App'],
+['FR-PRV-01','Privacy and consent','Consents are recorded with version, time and device. Whether the channel is stored and how admins view consents still needs confirming.','Confirm'],
+['FR-PRV-02','Privacy and consent','Pregnancy-tracking consent is checked at sign-up, but not when pregnancy details change later.','API'],
+['FR-PRV-03','Privacy and consent','The server flags pending consents after a policy update. The app has no re-consent screen and doesn\'t lock features.','App'],
+['FR-PRV-05','Privacy and consent','Optional consents can be withdrawn. That withdrawing pregnancy-tracking consent stops processing still needs confirming.','Confirm'],
+['FR-FOR-01','Forum','The app doesn\'t offer free tags on posts.','App'],
+['FR-FOR-02','Forum','Categories can be reordered and deactivated, but not from a dedicated admin screen.','Admin'],
+['FR-FOR-07','Forum','No nested replies in the app, and members can\'t edit or delete their own replies.','App'],
+['FR-FOR-09','Forum','The server links pregnancy weeks to forum categories. The app doesn\'t use the link.','App'],
+['FR-FOR-10','Forum','The app has no Report button on posts or comments.','App'],
+['FR-SRCH-01','Search','The app has no two-mode search (members and content).','App'],
+['FR-SRCH-02','Search','The app has no content search.','App'],
+['FR-CNT-04','Content','The medical disclaimer only comes through an older endpoint.','API App'],
+['FR-QZ-02','Quizzes and polls','The server has a quiz archive, but the app doesn\'t open it, so earlier quizzes can\'t be answered.','App'],
+['FR-PRG-01','Pregnancy tracker','The tracker start flow is only partly built in the app.','App'],
+['FR-PRG-02','Pregnancy tracker','The app only accepts the last period date, not a due date.','App'],
+['FR-PRG-03','Pregnancy tracker','The app uses its own bundled text for weeks 4-40 instead of the admin-managed content.','App'],
+['FR-PRG-04','Pregnancy tracker','The app has no due-date countdown or milestone logging.','App'],
+['FR-PRG-06','Pregnancy tracker','Weekly notices are built, but scheduled sending is paused until the AWS move.','Infra'],
+['FR-PRG-07','Pregnancy tracker','The app doesn\'t link the current week to its forum category.','App'],
+['FR-PRG-08','Pregnancy tracker','The app doesn\'t show the tracker disclaimer.','App'],
+['FR-PRG-09','Pregnancy tracker','The app has no way to end or close a pregnancy.','App'],
+['FR-GAM-04','Points and levels','Level and progress are shown, but there is no leaderboard anywhere.','API App'],
+['FR-GAM-06','Points and levels','Daily points caps exist only for questions and answers.','API'],
+['FR-ENF-01','Moderation','The server and admin queue handle reports, but the app has no Report button.','App'],
+['FR-ENF-02','Moderation','Members can\'t report other members from the app.','App'],
+['FR-ENF-07','Moderation','Admins can manage penalties and appeals. The app has no screen to see a penalty or appeal it.','App'],
+['FR-NOT-01','Notifications','The server sends push, in-app and email. The app on main never registers the phone for push.','App'],
+['FR-NOT-02','Notifications','All types are sent except a notice when points are awarded. Level-ups are notified.','API'],
+['FR-NOT-03','Notifications','The server sends reminders and lets members stop them. The app has no switch for it.','App'],
+['FR-NOT-04','Notifications','The server supports per-category choices. The app\'s switches are only stored on the phone.','App'],
+['FR-ADM-02','Admin portal','The status, level, child-age and pregnancy filters are visible but disabled. There is no verification or profile-completion filter.','Admin'],
+['FR-ADM-05','Admin portal','Everything except Quote of the Day, which v2.1 drops.','API Admin'],
+['FR-ADM-09','Admin portal','The audit log only works in a side drawer with three filters. Its full page is a placeholder.','Admin'],
+['FR-ADM-10','Admin portal','Admins can see feedback, but the app has no rating screen. Bug reports and inquiries work.','App']];
+const L={App:'Mobile app',API:'Server (API)',Admin:'Admin portal',Infra:'Infrastructure',Confirm:'To confirm'};
+const cnt=k=>P.filter(r=>r[3].split(' ').includes(k)).length;
+let f='all';
+const chips=document.getElementById('chips'),tb=document.getElementById('ptab');
+const drawChips=()=>{chips.innerHTML=[['all','All',P.length],...Object.keys(L).map(k=>[k,L[k],cnt(k)])].map(([k,l,n])=>`<button type="button" id="f-${k}" data-k="${k}" aria-pressed="${f===k}">${l} · ${n}</button>`).join('')};
+const drawRows=()=>{tb.innerHTML=P.filter(r=>f==='all'||r[3].split(' ').includes(f)).map(([id,a,g,w])=>`<tr><td>${esc(id)}<span class="ar2">${esc(a)}</span></td><td>${esc(g)}</td><td>${w.split(' ').map(x=>`<span class="w ${x}">${L[x]}</span>`).join('')}</td></tr>`).join('')};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f=b.dataset.k;drawChips();drawRows();document.getElementById('f-'+f).focus()});
+drawChips();drawRows();
+
+const NF=[['DR-03','Organisation hierarchy','There is no organisation or hierarchy table.'],
+['3.2','Points and notification records','The points history has no source type. Notifications have no link to the item they refer to.'],
+['DR-06','Verification history','There is no separate table of verification events.'],
+['DR-09','Points rules','Points values live in settings, not a rules table.'],
+['DR-12 / SEC-08','Audit log protection','The database doesn\'t enforce append-only, and archived rows are deleted.'],
+['DR-13','Minimum app version','Set only in server configuration, not in the admin portal.'],
+['6.15','Data erasure','Audit-log identifiers aren\'t hashed when an account is deleted. Clearing forum and pregnancy notes isn\'t confirmed.'],
+['API-03','Pagination','Two different pagination styles are mixed.'],
+['7.3','SMS fallback','Unecast is the only SMS provider, with no fallback.'],
+['NFR-07 / SEC-09','Backups','No backup and restore setup. Planned with the AWS move.'],
+['NFR-08 / NFR-14','Monitoring and alerts','Alerting is incomplete.'],
+['NFR-10','Scalability','Only partly in place.'],
+['NFR-12','Maintainability','Test coverage isn\'t enforced, and there is no infrastructure-as-code.'],
+['NFR-16','Localisation','The app is English only, with no translation setup for adding languages.'],
+['NFR-18','Deployment rollback','No automatic rollback.'],
+['SEC-02','Encryption','No managed key service (KMS). The HSTS setting depends on configuration.'],
+['SEC-10','Upload scanning','Uploaded files aren\'t scanned for malware.'],
+['SEC-12','Mobile app hardening','No root/jailbreak detection, certificate pinning or code hardening in the app.']];
+document.getElementById('ntab').innerHTML=NF.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+}
+</script>
+</body>
+</html>

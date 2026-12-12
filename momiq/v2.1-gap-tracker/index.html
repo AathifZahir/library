@@ -1,0 +1,603 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>MomIQ v2.1 Gap Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: summary row, a sticky filter bar, then gap rows (collapsed by default) listed flat or grouped by any field; a Requirements view lists every SRS row checked with its result. */
+:root {
+  --bg: #f7f4f6;
+  --surface: #ffffff;
+  --surface-2: #f1ecf0;
+  --line: #e4dbe1;
+  --fg: #231a20;
+  --muted: #6d5f68;
+  --accent: #9b2463;
+  --accent-soft: #f6e4ee;
+  --ok: #1f7a4d; --ok-soft: #e2f3ea;
+  --warn: #9a5b00; --warn-soft: #fdf0d9;
+  --info: #1d5fa8; --info-soft: #e3eefb;
+  --bad: #b3261e; --bad-soft: #fbe5e3;
+  --idle: #5d5a66; --idle-soft: #ecebef;
+  --v3: #5b3fb0; --v3-soft: #ece7fb;
+  --teal: #0f6f73; --teal-soft: #dff2f2;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17121a; --surface: #211a24; --surface-2: #2a222e; --line: #3a3040;
+    --fg: #f1e9ef; --muted: #b3a4ae; --accent: #e57bb2; --accent-soft: #3a1f30;
+    --ok: #6fd3a0; --ok-soft: #173326; --warn: #f0b75c; --warn-soft: #3a2b12;
+    --info: #8cb8ef; --info-soft: #182a40; --bad: #f08a83; --bad-soft: #3d1b19;
+    --idle: #bdb8c6; --idle-soft: #2c2833; --v3: #b9a6f5; --v3-soft: #2a2244;
+    --teal: #7fd6d8; --teal-soft: #15302f; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17121a; --surface: #211a24; --surface-2: #2a222e; --line: #3a3040;
+  --fg: #f1e9ef; --muted: #b3a4ae; --accent: #e57bb2; --accent-soft: #3a1f30;
+  --ok: #6fd3a0; --ok-soft: #173326; --warn: #f0b75c; --warn-soft: #3a2b12;
+  --info: #8cb8ef; --info-soft: #182a40; --bad: #f08a83; --bad-soft: #3d1b19;
+  --idle: #bdb8c6; --idle-soft: #2c2833; --v3: #b9a6f5; --v3-soft: #2a2244;
+  --teal: #7fd6d8; --teal-soft: #15302f; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(24px, 4vw, 32px); letter-spacing: -0.01em; }
+.lede { color: var(--muted); max-width: 80ch; margin: 6px 0 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.tag { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+code { font-family: var(--font-mono); font-size: 12px; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+
+.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 14px; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.stat:hover { border-color: var(--accent); }
+.stat b { display: block; font-family: var(--font-display); font-size: 24px; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 12px; }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 8px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--line); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: flex; flex-wrap: wrap; gap: 3px; background: var(--surface-2); padding: 3px; border-radius: 10px; }
+.seg button { border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 7px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+select, input[type="search"], input[type="text"], textarea {
+  font: inherit; font-size: 13px; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; min-width: 0;
+}
+input[type="search"] { flex: 1 1 220px; }
+.filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.filters label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); min-width: 0; }
+.filters select { width: 100%; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg); cursor: pointer; }
+.btn { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); border-radius: 8px; padding: 5px 11px; cursor: pointer; }
+.btn:hover { border-color: var(--accent); }
+.count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: auto; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.notice { padding: 10px 14px; border-radius: 10px; background: var(--warn-soft); color: var(--warn); font-size: 13px; }
+.empty { background: var(--surface); border: 1px dashed var(--line); border-radius: var(--radius); padding: 28px; text-align: center; color: var(--muted); }
+.list { display: flex; flex-direction: column; gap: 8px; }
+
+.group { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 150px; }
+.group-head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding-top: 12px; }
+.group-head h2 { font-size: 19px; }
+.group-count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meter { flex: 0 0 110px; height: 6px; border-radius: 999px; background: var(--idle-soft); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--ok); }
+.jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.jump button { font: inherit; font-size: 12px; display: inline-flex; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.jump button span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; border-left-width: 4px; }
+.s-todo { border-left-color: var(--idle); }
+.s-in_progress { border-left-color: var(--info); }
+.s-review { border-left-color: var(--warn); }
+.s-done { border-left-color: var(--ok); }
+.s-blocked { border-left-color: var(--bad); }
+.s-decision { border-left-color: var(--accent); }
+.card.obsolete { opacity: .72; }
+.card-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; padding: 10px 14px; align-items: start; }
+.title-line { display: flex; gap: 8px; align-items: baseline; min-width: 0; }
+.title-line h3 { font-size: 15px; font-weight: 600; min-width: 0; }
+.toggle { font: inherit; text-align: left; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.num { font-family: var(--font-display); color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; flex: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.chip { font-size: 11.5px; font-weight: 500; padding: 2px 8px; border-radius: 999px; white-space: nowrap; background: var(--surface-2); color: var(--muted); }
+.c-v21 { background: var(--info-soft); color: var(--info); }
+.c-v3 { background: var(--v3-soft); color: var(--v3); }
+.c-obs { background: var(--bad-soft); color: var(--bad); }
+.c-extra { background: var(--warn-soft); color: var(--warn); box-shadow: inset 0 0 0 1px currentColor; }
+.c-api { background: var(--accent-soft); color: var(--accent); }
+.c-admin { background: var(--teal-soft); color: var(--teal); }
+.c-mobile { background: var(--warn-soft); color: var(--warn); }
+.c-partial { background: var(--warn-soft); color: var(--warn); }
+.c-M { background: var(--bad-soft); color: var(--bad); }
+.c-S { background: var(--warn-soft); color: var(--warn); }
+.c-C { background: var(--idle-soft); color: var(--idle); }
+.c-req { font-family: var(--font-mono); font-size: 11px; }
+.head-side { display: flex; gap: 6px; align-items: center; }
+.head-side select { font-size: 12px; padding: 4px 6px; }
+
+.card-body { border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 14px; }
+@media (max-width: 820px) { .card-body { grid-template-columns: minmax(0, 1fr); } .card-head { grid-template-columns: minmax(0, 1fr); } }
+.facts { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.fact h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 2px; }
+.fact p { margin: 0; }
+.fact ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 2px; }
+.fact.mobile { background: var(--warn-soft); color: var(--warn); border-radius: 8px; padding: 8px 10px; }
+.fact.mobile h4 { color: inherit; }
+.fact.obs { background: var(--bad-soft); color: var(--bad); border-radius: 8px; padding: 8px 10px; }
+.fact.obs h4 { color: inherit; }
+.refs { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.refs a { color: var(--accent); font-size: 13px; text-decoration: none; border-bottom: 1px solid currentColor; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; align-content: start; min-width: 0; }
+.shot { margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.shot button { padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface-2); cursor: zoom-in; display: block; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; }
+.shot figcaption { font-size: 12px; color: var(--muted); }
+.track { grid-column: 1 / -1; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 10px; background: var(--surface-2); border-radius: 8px; padding: 10px; }
+@media (max-width: 720px) { .track { grid-template-columns: minmax(0, 1fr); } }
+.track label { display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); min-width: 0; }
+.track input, .track textarea { width: 100%; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.track textarea { min-height: 38px; resize: vertical; }
+.saved { font-size: 12px; color: var(--muted); grid-column: 1 / -1; min-height: 1em; }
+
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+table { border-collapse: collapse; width: 100%; min-width: 820px; font-size: 13px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; background: var(--surface-2); position: sticky; top: 0; }
+td.id { font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+.r-ok { background: var(--ok-soft); color: var(--ok); }
+.r-gap { background: var(--bad-soft); color: var(--bad); }
+.r-partial { background: var(--warn-soft); color: var(--warn); }
+.r-not_checkable, .r-not_applicable { background: var(--idle-soft); color: var(--idle); }
+.linkish { font: inherit; font-size: 12px; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; text-decoration: underline; }
+
+dialog { border: 0; padding: 0; border-radius: 12px; max-width: min(1200px, 94vw); max-height: 92vh; background: var(--surface); color: var(--fg); }
+dialog::backdrop { background: rgba(10, 6, 10, .7); }
+dialog img { display: block; max-width: 100%; max-height: 82vh; height: auto; }
+dialog .dbar { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 10px 14px; font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>MomIQ SRS v2.1: what's left to build</h1>
+    <p class="lede">Every place where the API or the admin portal doesn't yet do what SRS v2.1 asks. Each gap says where the work is (API, admin or both) and whether the mobile app developer needs to know. A label marks the few features a later SRS version removes. Local copy: status, owner and notes save in this browser only.</p>
+    <div class="meta" id="meta">
+      <span class="tag">Checked 2 Dec 2026 · SRS v2.1</span>
+      <span class="tag">momiq-api <code>dev</code> · MomIQ-Admin <code>dev</code></span>
+      <span class="tag">Phase 1 and Phase 1 groundwork only</span>
+    </div>
+  </header>
+
+  <section class="summary" id="summary" aria-label="Summary"></section>
+
+  <div class="bar" role="region" aria-label="View and filters">
+    <div class="row">
+      <div class="seg" id="viewToggle" role="group" aria-label="View">
+        <button type="button" data-v="gaps" aria-pressed="true">Gaps</button>
+        <button type="button" data-v="reqs" aria-pressed="false">Requirements</button>
+      </div>
+      <input type="search" id="search" placeholder="Search title, requirement ID, endpoint, file…" aria-label="Search">
+    </div>
+    <div class="filters" id="filters">
+      <label>Group by<select id="f-groupBy">
+        <option value="none">No grouping</option>
+        <option value="page">Admin page</option>
+        <option value="area">Area</option>
+        <option value="work">Work on</option>
+        <option value="layer">Mismatch</option>
+        <option value="status">Status</option>
+        <option value="srsPriority">SRS priority</option>
+      </select></label>
+      <label>Work on<select id="f-work"><option value="all">API or admin</option><option value="api">Needs API work</option><option value="admin">Needs admin work</option><option value="api-only">API only</option><option value="admin-only">Admin only</option><option value="both">API and admin</option></select></label>
+      <label>Mismatch<select id="f-layer"><option value="all">Any</option><option value="srs-api">SRS ↔ API</option><option value="srs-admin">SRS ↔ Admin</option><option value="api-admin">API ↔ Admin</option><option value="figma-admin">Design ↔ Admin</option></select></label>
+      <label>Mobile app<select id="f-mobile"><option value="all">Any</option><option value="yes">Tell the mobile dev</option><option value="no">No mobile impact</option></select></label>
+      <label>Status<select id="f-status"><option value="all">Any status</option><option value="open">Not done</option></select></label>
+      <label>Finding<select id="f-finding"><option value="all">Any</option><option value="missing">Not built</option><option value="partial">Partly built</option></select></label>
+      <label>SRS priority<select id="f-prio"><option value="all">Any</option><option value="M">Must</option><option value="S">Should</option><option value="C">Could</option></select></label>
+      <label>Phase<select id="f-phase"><option value="all">Any</option><option value="P1">P1</option><option value="P1*">P1* groundwork</option></select></label>
+      <label>Effort<select id="f-effort"><option value="all">Any</option><option value="S">Small</option><option value="M">Medium</option><option value="L">Large</option></select></label>
+      <label>Admin page<select id="f-page"><option value="all">Any page</option></select></label>
+      <label>Area<select id="f-area"><option value="all">Any area</option></select></label>
+      <label>Scope<select id="f-scope"><option value="srs">SRS work</option><option value="extra">Extra work only</option><option value="all">Any</option></select></label>
+      <label>Removed later<select id="f-removed"><option value="all">Any</option><option value="yes">Has "Removed in v3" label</option><option value="no">No label</option></select></label>
+      <label>Owner<select id="f-owner"><option value="all">Anyone</option><option value="__none">Unassigned</option></select></label>
+    </div>
+    <div class="row">
+      <button type="button" class="btn" id="clear">Clear filters</button>
+      <button type="button" class="btn" id="expandAll">Expand all</button>
+      <button type="button" class="btn" id="collapseAll">Collapse all</button>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div id="notice" class="notice" hidden></div>
+  <div id="list" class="list">
+    <div class="empty" id="loading">Loading the gaps…</div>
+  </div>
+</div>
+
+<dialog id="viewer" aria-label="Screenshot">
+  <div class="dbar"><span id="viewerCaption"></span><button type="button" class="btn" id="viewerClose">Close</button></div>
+  <img id="viewerImg" alt="">
+</dialog>
+
+<script src="gaps.js"></script>
+<script src="coverage.js"></script>
+<script>
+(function () {
+  const STATUSES = [
+    ["todo", "Change needed"], ["in_progress", "In progress"], ["review", "In review"],
+    ["done", "Done"], ["blocked", "Blocked"], ["decision", "Needs decision"]
+  ];
+  const PAGES = [
+    ["Dashboard", "/dashboard"], ["Verification Queue", "/verification-queue"], ["Moderation", "/moderation"],
+    ["Users", "/users"], ["Community", "/community"], ["Quizzes & Polls", "/quizzes-polls"], ["Specialist Content", "/specialist-content"],
+    ["Home Feed & Banners", "/home-feed-banners"], ["Brands", "/brands"], ["Research", "/research"], ["Messages", "/messages"],
+    ["Inquiries & bug reports", "/inquiries-bug-reports"], ["Curated Emails", "/curated-emails"],
+    ["Settings", "/settings"],
+    ["Audit Log", "/audit-log"], ["Terms & Consent", "/terms-consent"], ["Your account", "account menu"], ["Sign-in", "/sign-in"],
+    ["API only", "no admin screen"]
+  ];
+  const LAYERS = { "srs-api": "SRS ↔ API", "srs-admin": "SRS ↔ Admin", "api-admin": "API ↔ Admin", "figma-admin": "Design ↔ Admin" };
+  const PRIO = { M: "Must", S: "Should", C: "Could" };
+  const EFFORT = { S: "Small", M: "Medium", L: "Large" };
+  const FIGMA_FILE = "https://www.figma.com/design/2NKAivzQNIsc0bQIxkQJzq/?node-id=";
+  const FIGMA_OLD = "https://www.figma.com/design/pSILPTY1kSJaLfXnE2NMrU/?node-id=";
+  const FILTER_IDS = ["groupBy", "work", "layer", "mobile", "status", "finding", "prio", "phase", "effort", "page", "area", "removed", "owner", "scope"];
+  const DEFAULTS = { view: "gaps", q: "", groupBy: "page", work: "all", layer: "all", mobile: "all", status: "all", finding: "all", prio: "all", phase: "all", effort: "all", page: "all", area: "all", removed: "all", owner: "all", scope: "srs" };
+  const state = { items: [], reqs: null, readOnly: false, open: new Set(), ...DEFAULTS };
+  let db = null;
+  const EDITS_KEY = "momiq-v21-gap-edits";
+
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = String(text); return n; };
+  const arr = (x) => Array.isArray(x) ? x.filter(v => typeof v === "string") : [];
+  const isExtra = (i) => arr(i.tags).includes("extra-work");
+  const statusLabel = (s) => (STATUSES.find(x => x[0] === s) || [s, s])[1];
+  const safeImg = (src) => typeof src === "string" && /^img\/[a-z0-9-]+\.(png|jpg)$/.test(src) ? src : null;
+  const safeNode = (n) => typeof n === "string" && /^\d+[:-]\d+$/.test(n) ? n.replace(":", "-") : null;
+  const pageOf = (i) => (typeof i.page === "string" && i.page.trim()) || "API only";
+  const pageRank = (p) => { const k = PAGES.findIndex(x => x[0] === p); return k < 0 ? PAGES.length : k; };
+  const slug = (s) => "g-" + String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const remember = (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} };
+  const recall = (k) => { try { return localStorage.getItem(k); } catch (_) { return null; } };
+
+  const removedLabel = (i) => typeof i.removed_in_v3 === "string" && i.removed_in_v3.trim() ? i.removed_in_v3.trim() : "";
+  const isMobile = (i) => typeof i.mobile_impact === "string" && i.mobile_impact.trim() !== "";
+  const work = (i) => arr(i.work_on);
+  const workKey = (i) => { const w = work(i); return w.includes("api") && w.includes("admin") ? "API and admin" : w.includes("api") ? "API only" : w.includes("admin") ? "Admin only" : "Not set"; };
+
+  // ----- filters UI -----
+  STATUSES.forEach(([v, l]) => { const o = el("option", null, l); o.value = v; $("f-status").appendChild(o); });
+  try { const saved = JSON.parse(recall("gap2-filters") || "{}"); Object.keys(DEFAULTS).forEach(k => { if (typeof saved[k] === "string") state[k] = saved[k]; }); } catch (_) {}
+  const persist = () => { const o = {}; Object.keys(DEFAULTS).forEach(k => o[k] = state[k]); remember("gap2-filters", JSON.stringify(o)); };
+  function pressed(groupId, value) { [...$(groupId).children].forEach(x => x.setAttribute("aria-pressed", String(x.dataset.v === value))); }
+  function syncControls() {
+    pressed("viewToggle", state.view);
+    $("search").value = state.q;
+    FILTER_IDS.forEach(k => { const s = $("f-" + k); if ([...s.options].some(o => o.value === state[k])) s.value = state[k]; else { state[k] = DEFAULTS[k]; s.value = DEFAULTS[k]; } });
+    $("filters").hidden = state.view !== "gaps";
+    ["expandAll", "collapseAll"].forEach(id => $(id).hidden = state.view !== "gaps");
+  }
+  $("viewToggle").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; state.view = b.dataset.v; persist(); syncControls(); render(); if (state.view === "reqs") loadReqs(); });
+  $("search").addEventListener("input", (e) => { state.q = e.target.value; persist(); render(); });
+  FILTER_IDS.forEach(k => $("f-" + k).addEventListener("change", (e) => { state[k] = e.target.value; persist(); render(); }));
+  $("clear").addEventListener("click", () => { const g = state.groupBy, v = state.view; Object.assign(state, DEFAULTS, { groupBy: g, view: v }); persist(); syncControls(); render(); });
+  $("expandAll").addEventListener("click", () => { visible().forEach(i => state.open.add(i.id)); render(); });
+  $("collapseAll").addEventListener("click", () => { state.open.clear(); render(); });
+
+  function fillOptions(id, values, labelFn) {
+    const s = $(id), keep = [...s.options].slice(0, id === "f-owner" ? 2 : 1);
+    s.textContent = ""; keep.forEach(o => s.appendChild(o));
+    values.forEach(v => { const o = el("option", null, labelFn ? labelFn(v) : v); o.value = v; s.appendChild(o); });
+  }
+  function refreshOptions() {
+    const pages = [...new Set(state.items.map(pageOf))].sort((a, b) => pageRank(a) - pageRank(b) || a.localeCompare(b));
+    fillOptions("f-page", pages);
+    fillOptions("f-area", [...new Set(state.items.map(i => i.area).filter(Boolean))].sort());
+    fillOptions("f-owner", [...new Set(state.items.map(i => (i.owner || "").trim()).filter(Boolean))].sort());
+    syncControls();
+  }
+
+  // ----- viewer -----
+  const viewer = $("viewer");
+  $("viewerClose").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+  function openShot(src, caption) { $("viewerImg").src = src; $("viewerImg").alt = caption; $("viewerCaption").textContent = caption; if (typeof viewer.showModal === "function") viewer.showModal(); else viewer.setAttribute("open", ""); }
+
+  // ----- matching -----
+  function matches(i) {
+    if (state.scope === "srs" && isExtra(i)) return false;
+    if (state.scope === "extra" && !isExtra(i)) return false;
+    if (state.removed === "yes" && !removedLabel(i)) return false;
+    if (state.removed === "no" && removedLabel(i)) return false;
+    const w = work(i);
+    if (state.work === "api" && !w.includes("api")) return false;
+    if (state.work === "admin" && !w.includes("admin")) return false;
+    if (state.work === "api-only" && !(w.includes("api") && !w.includes("admin"))) return false;
+    if (state.work === "admin-only" && !(w.includes("admin") && !w.includes("api"))) return false;
+    if (state.work === "both" && !(w.includes("api") && w.includes("admin"))) return false;
+    if (state.layer !== "all" && !arr(i.layers).includes(state.layer)) return false;
+    if (state.mobile === "yes" && !isMobile(i)) return false;
+    if (state.mobile === "no" && isMobile(i)) return false;
+    if (state.status === "open" && i.status === "done") return false;
+    if (state.status !== "all" && state.status !== "open" && i.status !== state.status) return false;
+    if (state.finding === "partial" && i.finding !== "partial") return false;
+    if (state.finding === "missing" && i.finding === "partial") return false;
+    if (state.prio !== "all" && i.srs_priority !== state.prio) return false;
+    if (state.phase !== "all" && i.phase !== state.phase) return false;
+    if (state.effort !== "all" && i.effort !== state.effort) return false;
+    if (state.page !== "all" && pageOf(i) !== state.page) return false;
+    if (state.area !== "all" && i.area !== state.area) return false;
+    if (state.owner === "__none" && (i.owner || "").trim()) return false;
+    if (state.owner !== "all" && state.owner !== "__none" && (i.owner || "").trim() !== state.owner) return false;
+    const q = state.q.trim().toLowerCase();
+    if (q) {
+      const hay = [i.title, i.area, pageOf(i), i.now, i.needed, i.srs, i.api, i.owner, i.note, i.extra_reason, i.mobile_impact, arr(i.req_ids).join(" "), arr(i.evidence).join(" "), i.id].join(" ").toLowerCase();
+      if (!q.split(/\s+/).every(t => hay.includes(t))) return false;
+    }
+    return true;
+  }
+  const visible = () => state.items.filter(i => matches(i));
+
+  // ----- summary -----
+  function renderSummary() {
+    const s = $("summary"); s.textContent = "";
+    const all = state.items, items = all.filter(i => !isExtra(i)), open = items.filter(i => i.status !== "done");
+    const c = (f) => open.filter(f).length;
+    [
+      [open.length, "open gaps", () => ({ status: "open" })],
+      [c(i => work(i).includes("api")), "need API work", () => ({ work: "api", status: "open" })],
+      [c(i => work(i).includes("admin")), "need admin work", () => ({ work: "admin", status: "open" })],
+      [c(i => i.status === "decision"), "need a decision", () => ({ status: "decision" })],
+      [c(isMobile), "tell the mobile dev", () => ({ mobile: "yes", status: "open" })],
+      [items.filter(i => i.status === "done").length, "done", () => ({ status: "done" })],
+      [all.filter(isExtra).length, "extra work (hidden)", () => ({ scope: "extra" })],
+    ].forEach(([n, label, set]) => {
+      const b = el("button", "stat"); b.type = "button";
+      b.appendChild(el("b", null, n)); b.appendChild(el("span", null, label));
+      b.setAttribute("aria-label", "Show " + label);
+      b.addEventListener("click", () => { Object.assign(state, DEFAULTS, { groupBy: state.groupBy, view: "gaps" }, set()); persist(); syncControls(); render(); });
+      s.appendChild(b);
+    });
+  }
+
+  // ----- saving -----
+  async function save(id, patch, msg) {
+    msg.textContent = "Saving…";
+    try {
+      const all = JSON.parse(recall(EDITS_KEY) || "{}");
+      all[id] = { ...(all[id] || {}), ...patch, updatedAt: new Date().toISOString() };
+      remember(EDITS_KEY, JSON.stringify(all));
+      state.items = state.items.map(i => i.id === id ? { ...i, ...all[id] } : i);
+      msg.textContent = "Saved in this browser.";
+    }
+    catch (e) {
+      if (e && (e.code === "invalid_argument" || e.code === "permission_denied" || e.code === "not_granted")) { state.readOnly = true; msg.textContent = "You can view this tracker but not change it. Ask for Contributor access to update it."; render(); }
+      else msg.textContent = "Couldn't save. Check your connection and try again.";
+    }
+  }
+
+  // ----- card -----
+  function chipsFor(i) {
+    const c = el("div", "chips");
+    if (isExtra(i)) { const x = el("span", "chip c-extra", "Extra work"); x.title = i.extra_reason || "Not asked for by SRS v2.1"; c.appendChild(x); }
+    const rl = removedLabel(i);
+    if (rl) { const r = el("span", "chip c-obs", rl.toLowerCase().startsWith("partly") ? "Partly removed in v3" : "Removed in v3"); r.title = rl; c.appendChild(r); }
+    if (work(i).includes("api")) c.appendChild(el("span", "chip c-api", "API"));
+    if (work(i).includes("admin")) c.appendChild(el("span", "chip c-admin", "Admin"));
+    if (isMobile(i)) { const m = el("span", "chip c-mobile", "Mobile app"); m.title = i.mobile_impact; c.appendChild(m); }
+    if (i.finding === "partial") c.appendChild(el("span", "chip c-partial", "Partly built"));
+    if (state.groupBy !== "page") c.appendChild(el("span", "chip", pageOf(i)));
+    if (i.srs_priority && PRIO[i.srs_priority]) c.appendChild(el("span", "chip c-" + i.srs_priority, PRIO[i.srs_priority]));
+    if (["High", "Medium", "Low"].includes(i.priority)) c.appendChild(el("span", "chip", "Team: " + i.priority));
+    if (i.effort && EFFORT[i.effort]) c.appendChild(el("span", "chip", EFFORT[i.effort] + " effort"));
+    arr(i.req_ids).slice(0, 4).forEach(r => c.appendChild(el("span", "chip c-req", r)));
+    if (arr(i.req_ids).length > 4) c.appendChild(el("span", "chip c-req", "+" + (arr(i.req_ids).length - 4)));
+    return c;
+  }
+
+  function card(i) {
+    const c = el("article", "card s-" + (i.status || "todo"));
+    c.id = "gap-" + i.id;
+    const head = el("div", "card-head");
+    const tog = el("button", "toggle"); tog.type = "button";
+    const isOpen = state.open.has(i.id);
+    tog.setAttribute("aria-expanded", String(isOpen)); tog.setAttribute("aria-controls", "body-" + i.id);
+    const tl = el("div", "title-line");
+    tl.appendChild(el("span", "num", "#" + (i.order != null ? i.order : "")));
+    tl.appendChild(el("h3", null, i.title));
+    tog.appendChild(tl); tog.appendChild(chipsFor(i));
+    tog.addEventListener("click", () => { if (state.open.has(i.id)) state.open.delete(i.id); else state.open.add(i.id); render(); });
+    head.appendChild(tog);
+
+    const side = el("div", "head-side");
+    const sel = el("select"); sel.id = "status-" + i.id; sel.setAttribute("aria-label", "Status of " + i.title);
+    STATUSES.forEach(([val, l]) => { const o = el("option", null, l); o.value = val; if (val === i.status) o.selected = true; sel.appendChild(o); });
+    sel.disabled = state.readOnly;
+    side.appendChild(sel); head.appendChild(side);
+    c.appendChild(head);
+
+    const body = el("div", "card-body"); body.id = "body-" + i.id; body.hidden = !isOpen;
+    const facts = el("div", "facts");
+    const fact = (label, text, cls) => { if (!text) return; const f = el("div", "fact" + (cls ? " " + cls : "")); f.appendChild(el("h4", null, label)); f.appendChild(el("p", null, text)); facts.appendChild(f); };
+    fact("Today", i.now);
+    fact("Needed", i.needed);
+    fact("Why it's extra", i.extra_reason);
+    fact("Tell the mobile dev", i.mobile_impact, "mobile");
+    const ls = arr(i.layers).map(l => LAYERS[l] || l);
+    fact("Mismatch", ls.join(" · "));
+    fact("SRS", [arr(i.req_ids).join(", "), i.srs].filter(Boolean).join(" — "));
+    if (i.api) { const f = el("div", "fact"); f.appendChild(el("h4", null, "Endpoints")); const p = el("p"); p.appendChild(el("code", null, i.api)); f.appendChild(p); facts.appendChild(f); }
+    body.appendChild(facts);
+
+    const right = el("div", "facts");
+    const ev = arr(i.evidence);
+    if (ev.length) { const f = el("div", "fact"); f.appendChild(el("h4", null, "Where in the code")); const ul = el("ul"); ev.forEach(e => { const li = el("li"); li.appendChild(el("code", null, e)); ul.appendChild(li); }); f.appendChild(ul); right.appendChild(f); }
+    if (Array.isArray(i.figma) && i.figma.length) {
+      const f = el("div", "fact"); f.appendChild(el("h4", null, "Figma"));
+      const r = el("div", "refs");
+      i.figma.forEach(ref => { const node = safeNode(ref && ref.node); if (!node) return; const a = el("a", null, ref.label || "Open in Figma"); a.href = (ref.file === "old" ? FIGMA_OLD : FIGMA_FILE) + node; a.target = "_blank"; a.rel = "noopener"; r.appendChild(a); });
+      f.appendChild(r); right.appendChild(f);
+    }
+    const imgs = (Array.isArray(i.images) ? i.images : []).filter(im => safeImg(im && im.src));
+    if (imgs.length) {
+      const shots = el("div", "shots");
+      imgs.forEach(im => {
+        const src = safeImg(im.src), caption = (im.kind === "figma" ? "Figma: " : "Portal today: ") + (im.caption || "");
+        const fig = el("figure", "shot"), btn = el("button"); btn.type = "button"; btn.setAttribute("aria-label", "Enlarge " + caption);
+        const img = el("img"); img.src = src; img.alt = caption; img.loading = "lazy"; btn.appendChild(img);
+        btn.addEventListener("click", () => openShot(src, caption));
+        fig.appendChild(btn); fig.appendChild(el("figcaption", null, caption)); shots.appendChild(fig);
+      });
+      right.appendChild(shots);
+    }
+    body.appendChild(right);
+
+    const track = el("div", "track");
+    const ol = el("label", null, "Owner");
+    const owner = el("input"); owner.type = "text"; owner.id = "owner-" + i.id; owner.value = i.owner || ""; owner.placeholder = "Who's on it"; owner.maxLength = 60; owner.disabled = state.readOnly;
+    ol.appendChild(owner); track.appendChild(ol);
+    const nl = el("label", null, "Notes");
+    const note = el("textarea"); note.id = "note-" + i.id; note.value = i.note || ""; note.placeholder = "Decision, PR link, blockers…"; note.maxLength = 2000; note.disabled = state.readOnly;
+    nl.appendChild(note); track.appendChild(nl);
+    const msg = el("div", "saved");
+    if (i.updatedAt) { const d = new Date(i.updatedAt); if (!isNaN(d)) msg.textContent = "Last updated " + d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }); }
+    track.appendChild(msg);
+    body.appendChild(track);
+    c.appendChild(body);
+
+    sel.addEventListener("change", () => { save(i.id, { status: sel.value }, msg); });
+    owner.addEventListener("change", () => save(i.id, { owner: owner.value.trim() }, msg));
+    note.addEventListener("change", () => save(i.id, { note: note.value.trim() }, msg));
+    return c;
+  }
+
+  // ----- grouping -----
+  const GROUPERS = {
+    page: { key: pageOf, rank: pageRank },
+    area: { key: i => i.area || "Other" },
+    work: { key: workKey, rank: k => ["API and admin", "API only", "Admin only", "Not set"].indexOf(k) },
+    layer: { key: i => arr(i.layers).map(l => LAYERS[l] || l).join(" + ") || "Not set" },
+    status: { key: i => statusLabel(i.status), rank: k => STATUSES.findIndex(s => s[1] === k) },
+    srsPriority: { key: i => PRIO[i.srs_priority] || "No SRS priority", rank: k => ["Must", "Should", "Could"].indexOf(k) < 0 ? 9 : ["Must", "Should", "Could"].indexOf(k) },
+  };
+
+  function renderGrouped(list, shown) {
+    const g = GROUPERS[state.groupBy];
+    const groups = new Map();
+    shown.forEach(i => { const k = g.key(i); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(i); });
+    const rank = g.rank || (() => 0);
+    const names = [...groups.keys()].sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+    const nav = el("nav", "jump"); nav.setAttribute("aria-label", "Jump to a group");
+    names.forEach(n => {
+      const items = groups.get(n), done = items.filter(i => i.status === "done").length;
+      const b = el("button"); b.type = "button"; b.appendChild(document.createTextNode(n)); b.appendChild(el("span", null, done + "/" + items.length));
+      b.addEventListener("click", () => { const s = document.getElementById(slug(n)); if (s) s.scrollIntoView({ block: "start" }); });
+      nav.appendChild(b);
+    });
+    list.appendChild(nav);
+    names.forEach(n => {
+      const items = groups.get(n), done = items.filter(i => i.status === "done").length;
+      const sec = el("section", "group"); sec.id = slug(n);
+      const head = el("div", "group-head");
+      const h = el("h2", null, n); h.id = sec.id + "-t"; sec.setAttribute("aria-labelledby", h.id); head.appendChild(h);
+      head.appendChild(el("span", "group-count", items.length + " shown · " + done + " done"));
+      const m = el("div", "meter"); m.setAttribute("role", "img"); m.setAttribute("aria-label", done + " of " + items.length + " done");
+      const f = el("i"); f.style.width = Math.round(100 * done / items.length) + "%"; m.appendChild(f); head.appendChild(m);
+      if (state.groupBy === "page") { const r = (PAGES.find(x => x[0] === n) || [])[1]; if (r) head.appendChild(el("code", null, r)); }
+      sec.appendChild(head);
+      items.forEach(i => sec.appendChild(card(i)));
+      list.appendChild(sec);
+    });
+  }
+
+  // ----- requirements view -----
+  async function loadReqs() {
+    if (state.reqs) return;
+    try { const d = window.COVERAGE; state.reqs = Array.isArray(d) ? d : []; }
+    catch (_) { state.reqs = []; }
+    render();
+  }
+  function renderReqs(list) {
+    if (!state.reqs) { list.appendChild(el("div", "empty", "Loading the requirement list…")); return; }
+    const RES = { gap: "Gap", partial: "Partly built", ok: "Meets SRS", not_checkable: "Not checkable in code", not_applicable: "Not for API/admin" };
+    const q = state.q.trim().toLowerCase();
+    const byReq = new Map();
+    state.items.forEach(i => arr(i.req_ids).forEach(r => { if (!byReq.has(r)) byReq.set(r, []); byReq.get(r).push(i); }));
+    const rows = state.reqs.filter(r => {
+      if (q && ![r.req_id, r.note, r.text, r.area].join(" ").toLowerCase().includes(q)) return false;
+      return true;
+    });
+    const counts = {}; rows.forEach(r => counts[r.result] = (counts[r.result] || 0) + 1);
+    const sumRow = el("div", "chips");
+    Object.keys(RES).forEach(k => { if (counts[k]) sumRow.appendChild(el("span", "chip r-" + k, RES[k] + ": " + counts[k])); });
+    list.appendChild(sumRow);
+    const wrap = el("div", "table-wrap"), t = el("table");
+    const hr = el("tr"); ["Requirement", "Pri", "Phase", "Result", "Note", "Gaps"].forEach(h => hr.appendChild(el("th", null, h)));
+    const thead = el("thead"); thead.appendChild(hr); t.appendChild(thead);
+    const tb = el("tbody");
+    rows.forEach(r => {
+      const tr = el("tr");
+      const idc = el("td", "id", r.req_id); idc.title = r.text || ""; tr.appendChild(idc);
+      tr.appendChild(el("td", null, r.priority || ""));
+      tr.appendChild(el("td", null, r.phase || ""));
+      const rc = el("td"); rc.appendChild(el("span", "chip r-" + r.result, RES[r.result] || r.result));
+      if (typeof r.removed_in_v3 === "string" && r.removed_in_v3) { const x = el("span", "chip c-obs", "Removed in v3"); x.title = r.removed_in_v3; x.style.marginLeft = "4px"; rc.appendChild(x); }
+      tr.appendChild(rc);
+      tr.appendChild(el("td", null, r.note || ""));
+      const gc = el("td"); const gs = byReq.get(r.req_id) || [];
+      if (gs.length) { const b = el("button", "linkish", gs.length + (gs.length === 1 ? " gap" : " gaps")); b.type = "button"; b.addEventListener("click", () => { Object.assign(state, DEFAULTS, { groupBy: state.groupBy, view: "gaps", q: r.req_id }); persist(); syncControls(); render(); }); gc.appendChild(b); }
+      tr.appendChild(gc); tb.appendChild(tr);
+    });
+    t.appendChild(tb); wrap.appendChild(t); list.appendChild(wrap);
+    $("count").textContent = rows.length + " requirements";
+  }
+
+  // ----- render -----
+  function render() {
+    renderSummary();
+    const list = $("list"); list.textContent = "";
+    if (state.view === "reqs") { renderReqs(list); return; }
+    if (!state.items.length) { list.appendChild(el("div", "empty", "No gaps recorded yet. They appear here once the tracker is filled in.")); $("count").textContent = ""; return; }
+    const shown = visible().sort((a, b) => (a.order || 0) - (b.order || 0));
+    $("count").textContent = shown.length + " of " + state.items.length + " gaps";
+    if (!shown.length) { list.appendChild(el("div", "empty", "No gaps match these filters. Clear filters to see them all.")); return; }
+    if (state.groupBy !== "none" && GROUPERS[state.groupBy]) renderGrouped(list, shown);
+    else shown.forEach(i => list.appendChild(card(i)));
+  }
+
+  function fromDocs(docs) {
+    return docs.map(d => ({ id: d.id, ...(d.data() || {}) }))
+      .filter(i => typeof i.title === "string")
+      .map(i => ({ ...i, status: STATUSES.some(s => s[0] === i.status) ? i.status : "todo" }));
+  }
+
+  syncControls();
+  if (state.view === "reqs") loadReqs();
+  {
+    const edits = (() => { try { return JSON.parse(recall(EDITS_KEY) || "{}"); } catch (_) { return {}; } })();
+    const raw = Array.isArray(window.GAPS) ? window.GAPS : [];
+    if (!raw.length) { $("loading").textContent = "gaps.js is missing next to this page."; }
+    else {
+      state.items = fromDocs(raw.map(g => ({ id: g.id, data: () => ({ ...g, ...(edits[g.id] || {}) }) })));
+      refreshOptions();
+      render();
+    }
+  }
+})();
+</script>
+
+</body></html>
