@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SRS v3.1 change log</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#222}table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ccc;padding:6px 10px;text-align:left;vertical-align:top}th{background:#f3f4f6}code{background:#f3f4f6;padding:1px 4px;border-radius:3px}pre{background:#f3f4f6;padding:10px;overflow:auto}a{color:#0a58ca}</style></head><body><p><a href="./">&larr; MomIQ</a></p>
+<h1>MomIQ SRS v3.1 change log</h1>
+<p>Last updated Dec 4, 2026. Every change made to the SRS from v3 to v3.1, with its source and where it was made.</p>
+<p><strong>Documents</strong></p>
+<ul>
+<li>Working doc (v3.1, edited): <a href="https://docs.google.com/document/d/1Z03AWWj9SQ7ZWMkzqFfjtrMQ6DkT3DBFx0Od4Qk-LvM/edit?tab=t.0">MomIQ SRS v3.1</a></li>
+<li>Client&#39;s commented copy (v3, not edited): <a href="https://docs.google.com/document/d/1jSjmqOssOQ5xTUDl8q_4ZqAItu300S1C/edit">SRS v3 with comments</a></li>
+</ul>
+<h2>Status at a glance</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Comments 2 to 10 (Word doc, 3 Dec)</td>
+<td>Applied in v3.1</td>
+</tr>
+<tr>
+<td>Comment 1, FR-REG-03 skippable fields</td>
+<td>Needs clarification</td>
+</tr>
+<tr>
+<td>Comment 8, point values</td>
+<td>Closed 4 Dec: admins set them, so no values needed in the SRS</td>
+</tr>
+<tr>
+<td>OI-22 deletion timeframe</td>
+<td>Partly answered 4 Dec (deactivation path); direct deletion still open</td>
+</tr>
+<tr>
+<td>FR-ACC-04 repeated &quot;grace period&quot;</td>
+<td>Fixed 4 Dec (wording only)</td>
+</tr>
+<tr>
+<td>WhatsApp: per-user period and cycle length</td>
+<td>Withdrawn by client, no change</td>
+</tr>
+<tr>
+<td>WhatsApp: contraction timer screenshots</td>
+<td>Reviewed, matches FR-CON-02, no change</td>
+</tr>
+</tbody></table>
+<h2>Version update</h2>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cover page</td>
+<td>Version 3.0 ΓåÆ <strong>3.1</strong>; date 1 December ΓåÆ <strong>4 December 2026</strong></td>
+</tr>
+<tr>
+<td>Revision history</td>
+<td>New row 3.1, 4 December 2026, MintBox Studio, summarising the client&#39;s 3 December comments</td>
+</tr>
+<tr>
+<td>Not changed on purpose</td>
+<td>&quot;Project Proposal v3&quot; references (a different document)</td>
+</tr>
+</tbody></table>
+<h2>Source A: Word doc comments (3 December)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Requirement and section</th>
+<th>Client asked</th>
+<th>Old text</th>
+<th>New text in v3.1</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>FR-REG-03, ┬º4.2 Registration</td>
+<td>Make sure the user can skip this; say the info is at the user&#39;s own disposal and they consent to share</td>
+<td>Sentence on full name, username, date of birth and address</td>
+<td>Not changed</td>
+<td><strong>Needs clarification</strong>: which fields can be skipped (all four, or only some such as address)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>FR-PRO-01, ┬º4.3 Profile</td>
+<td>Period tracker for &quot;trying to conceive&quot;</td>
+<td>Period tracker offering not tied to that status</td>
+<td>A user who selects &quot;I am trying to conceive&quot; as her pregnancy status is offered the period tracker (FR-PER-01) [Meeting 29-Nov, Client 03-Dec]</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td>3</td>
+<td>FR-VER-02, ┬º4.4 Verification</td>
+<td>Proofs only needed for campaigns</td>
+<td>Proofs described without when they become mandatory</td>
+<td>Appended: proofs become mandatory only when the user wants to enter a campaign; a user trying to conceive can enter campaigns without any proof [Client 03-Dec]</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td>4</td>
+<td>FR-ACC-04, ┬º4.5 Account</td>
+<td>Deletion after 30-day grace period</td>
+<td>[TO CONFIRM period]</td>
+<td>It is permanently deleted per FR-ACC-06 when the 30-day grace period expires [Client 03-Dec]</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td>5</td>
+<td>FR-ACC-06, ┬º4.5 Account</td>
+<td>Previous campaign data kept anonymised</td>
+<td>Retention rules require legal confirmation [TO CONFIRM]</td>
+<td>Data from the user&#39;s previous campaigns is kept only in anonymised form, and her personal details shall not appear anywhere from then on [Client 03-Dec]</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FR-PRV-08, ┬º4.6 Privacy</td>
+<td>Accept only after scrolling</td>
+<td>Accept button with no scroll rule</td>
+<td>The screen has a way to close it and an Accept button that appears only after the user has scrolled to the end of the document [Client 03-Dec]</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td>7</td>
+<td>FR-PRG-03, ┬º4.9 Pregnancy tracker</td>
+<td>Weeks 4 to 40</td>
+<td>Weekly content without a defined range</td>
+<td>The tracker runs from week 4 to week 40 (due date counted from the first day of the last menstrual period, so about 4 weeks have passed when pregnancy is confirmed) [Client 03-Dec]</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td>8</td>
+<td>FR-GAM-03, ┬º4.10 Gamification</td>
+<td>Admin-configurable points per level</td>
+<td>Point values TO CONFIRM</td>
+<td>Admins shall be able to configure the points for each level [Client 03-Dec]. Initial point buckets and point values to be provided by the client [TO CONFIRM]</td>
+<td>Applied; <strong>values TO CONFIRM</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td>FR-GAM-03, ┬º4.10 Gamification</td>
+<td>Level names</td>
+<td>Bronze, Silver, Gold</td>
+<td>Levels Newbie, Connector, Champion [Client 03-Dec]</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td>10</td>
+<td>FR-PER-11, ┬º4.16 Period tracker</td>
+<td>Predicted period as a red circle</td>
+<td>In a different colour or as a circle (final style per design)</td>
+<td>As a red circle [Client 03-Dec]</td>
+<td>Applied</td>
+</tr>
+</tbody></table>
+<p><strong>Side updates made to stay consistent</strong></p>
+<ul>
+<li>Data model <code>pregnancy_week_content.week_no</code>: &quot;PK, CHECK 1 to 42&quot; ΓåÆ &quot;PK, CHECK 4 to 40&quot; (comment 7).</li>
+<li>Data model <code>levels</code> note: &quot;Bronze, Silver, Gold proposed. Client confirms&quot; ΓåÆ &quot;Newbie, Connector, Champion [Client 03-Dec]&quot; (comment 9).</li>
+</ul>
+<h2>Source B: WhatsApp (after the Word doc changes)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Client said</th>
+<th>Checked against</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>W1</td>
+<td>Let each user set her own usual period length (5) and cycle length (28) with +/-</td>
+<td>FR-PER-03 already uses admin-set standard values 5 and 28; per-user prediction is FR-PER-09 (Phase 2)</td>
+<td><strong>Withdrawn by client</strong> (&quot;avg is correct not absolute&quot;). No change</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>Two contraction timer screenshots: at rest, and during a contraction</td>
+<td>FR-CON-02: Start/End, start-to-start interval, session history</td>
+<td>Matches. No change. Extra UI in the screenshots that the SRS does not ask for: Breathe, Full screen, delete per contraction, &quot;in the last hour&quot; count, averages. Not added unless the client asks</td>
+</tr>
+</tbody></table>
+<h2>Source C: follow-up fixes (4 December)</h2>
+<p>From reviewing the open follow-ups with the team. Comment 4&#39;s text was &quot;With 30 day expiry, it can be permanently deleted&quot;; comment 8&#39;s was &quot;Admin should be able to configure points for each level&quot;.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Requirement and section</th>
+<th>Issue</th>
+<th>Old text</th>
+<th>New text in v3.1</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C1</td>
+<td>OI-22, Open issues</td>
+<td>Comment 4 answers the deactivation path, but OI-22 still said &quot;Under research&quot;</td>
+<td>Under research</td>
+<td>Partly answered. Deactivated accounts are permanently deleted when the 30-day grace period expires (FR-ACC-04) [Client 03-Dec]. A deletion requested directly by the user (FR-ACC-05): timeframe and PDPA requirements still under research</td>
+<td>Applied; direct deletion still open</td>
+</tr>
+<tr>
+<td>C2</td>
+<td>FR-ACC-04, ┬º4.5</td>
+<td>Wording only: the sentence said the grace period twice</td>
+<td>ΓÇªit is permanently deleted per FR-ACC-06 when the 30-day grace period expires [Client 03-Dec].</td>
+<td>ΓÇªit is permanently deleted per FR-ACC-06 [Client 03-Dec]. (30 days is stated earlier in the same requirement)</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td>C3</td>
+<td>FR-GAM-03, ┬º4.10</td>
+<td>Admins configure points, so the SRS does not need the values</td>
+<td>Initial point buckets and point values are to be provided by the client [TO CONFIRM]</td>
+<td>The starting values for level points and for the points each action earns (FR-GAM-01) are entered by admins before launch and are not fixed in this document</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td>C4</td>
+<td>OI-4, Open issues</td>
+<td>Same reason</td>
+<td>ΓÇªbaby product brands, points and level values, weekly pregnancy content</td>
+<td>ΓÇªbaby product brands, weekly pregnancy content</td>
+<td>Applied</td>
+</tr>
+<tr>
+<td>C5</td>
+<td>Assumptions (┬º2)</td>
+<td>Same reason</td>
+<td>Client provides final data field list, income brackets, points rules, consent wordingΓÇª</td>
+<td>Client provides final data field list, income brackets, consent wordingΓÇª</td>
+<td>Applied</td>
+</tr>
+</tbody></table>
+<h2>Open follow-ups</h2>
+<ul>
+<li><strong>Comment 1 (FR-REG-03)</strong>: ask the client which registration fields are skippable, then add the skip option and the consent wording.</li>
+<li><strong>OI-22, direct deletion (FR-ACC-05)</strong>: how soon data is permanently removed when the user asks to delete (not deactivate), and the PDPA requirements. Ask the client whether the same 30 days apply.</li>
+</ul>
+<h2>How to use this log</h2>
+<p>Every new SRS change gets a row here: its source (Word comment, WhatsApp, meeting), the requirement and section, old and new text, and status.</p>
+
+</body></html>
