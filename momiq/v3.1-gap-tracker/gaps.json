@@ -2,8 +2,8 @@
  "meta": {
   "title": "MomIQ SRS v3.1 gap tracker (API + Admin)",
   "date": "Updated 2026-12-23",
-  "api_hash": "8d22206c (API origin/dev)",
-  "admin_hash": "cb27034b (Admin origin/dev)"
+  "api_hash": "5c71043a (API origin/dev)",
+  "admin_hash": "7e748e37 (Admin origin/dev)"
  },
  "groups": [
   {
