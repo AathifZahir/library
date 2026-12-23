@@ -5592,7 +5592,7 @@
    "admin_status": "n/a",
    "admin_page": "API only",
    "endpoints": [],
-   "gap": "point_transactions is used; source_type and source_id added in API PR 95/96. No rule_id or reverses_entry_id",
+   "gap": "point_transactions is used; source_type and source_id added in API PR 95. No rule_id or reverses_entry_id",
    "default": "Additive migration",
    "figma_check": false,
    "evidence": "create_gamification_and_content_tables, add_source_to_point_transactions",
