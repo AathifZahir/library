@@ -2,7 +2,7 @@
  "meta": {
   "title": "MomIQ SRS v3.1 gap tracker (API + Admin)",
   "date": "Updated 2026-12-23",
-  "api_hash": "d4fd8167 (API origin/dev)",
+  "api_hash": "8d22206c (API origin/dev)",
   "admin_hash": "cb27034b (Admin origin/dev)"
  },
  "groups": [
@@ -1937,17 +1937,17 @@
    "section": "4.7",
    "title": "Media for verified users, max 3 images",
    "srs": "Photo/video for verified only, up to 3 images per post; locked control for basic",
-   "api_status": "partial",
+   "api_status": "done",
    "admin_status": "n/a",
    "admin_page": "API only",
    "endpoints": [
     "POST /app/uploads (purpose post_media)",
     "POST /app/posts"
    ],
-   "gap": "API still allows 4 per post; API #88 sets it to 3 (a video counts as one) and is ready, waiting for approval. The app already stops at 3",
-   "default": "Set max to 3 images (video counted as one); keep verified_only lock via access.forum_media",
+   "gap": "",
+   "default": "Max 3 per post, a video counts as one; verified_only lock via access.forum_media",
    "figma_check": false,
-   "evidence": "Forum/Actions/CreatePost.php MAX_MEDIA=4; PostRequest.php; Platform/Enums/Feature.php",
+   "evidence": "Forum/Actions/CreatePost.php MAX_MEDIA=3; PostRequest.php; Platform/Enums/Feature.php | API #88",
    "source": "4.7-4.13",
    "group": "api:4.7",
    "sub": "",
