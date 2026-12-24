@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MomIQ project status</title>
+<style>
+:root{--ink:#2b1a24;--soft:#6a5561;--line:#ead9e1;--bg:#fdf8f5;--card:#fff;--brand:#9b2063;--tint:#f9ecf2;--ok:#17653f;--okbg:#e5f4eb;--mid:#85500a;--midbg:#fdf1d9;--no:#a3232f;--nobg:#fce8ea}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--brand)}
+a:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{padding:32px 0 24px}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:16px 0 8px;letter-spacing:-.02em}
+h2{font-size:1.5rem;line-height:1.25;margin:0 0 8px}
+h3{font-size:1.15rem;margin:0}
+p{margin:0 0 12px}
+.lead{font-size:1.1rem;color:var(--soft);max-width:65ch}
+.soft{color:var(--soft)}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav .wrap{display:flex;gap:20px;overflow-x:auto;padding-top:12px;padding-bottom:12px}
+nav a{white-space:nowrap;text-decoration:none;font-weight:600;font-size:.95rem}
+section{padding:40px 0 8px}
+.answer{background:var(--brand);color:#fff;border-radius:16px;padding:24px;margin-top:24px}
+.answer p{margin:0;max-width:75ch}
+.answer p+p{margin-top:8px}
+.table{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+thead th{background:var(--tint);font-size:.88rem}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.85rem;font-weight:600;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)}.mid{color:var(--mid);background:var(--midbg)}.no{color:var(--no);background:var(--nobg)}
+.route{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:16px 0}
+.top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}
+.flow{list-style:none;counter-reset:s;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.flow li{counter-increment:s;background:var(--tint);border-radius:10px;padding:12px 14px;font-size:.95rem;line-height:1.45}
+.flow li::before{content:counter(s);display:block;font-weight:700;color:var(--brand)}
+dl{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;margin:0;font-size:.95rem}
+dt{font-weight:600}dd{margin:0}
+.src{font-size:.9rem;margin:16px 0 0}
+.refs{margin:8px 0 24px;padding-left:36px;font-size:.95rem}.refs li{margin-bottom:4px}
+footer{margin-top:40px;padding:24px 0 48px;border-top:1px solid var(--line);font-size:.9rem;color:var(--soft)}
+@media(max-width:760px){.flow{grid-template-columns:1fr 1fr}.route{padding:18px}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:10px}}
+@media(max-width:440px){.flow{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav{display:none}.route,.table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="./">&larr; MomIQ</a>
+<h1>Project status</h1>
+<p class="lead">API and Admin work against SRS v3.1. Updated 25 December 2026.</p>
+<div class="answer">
+<p><strong>The planned API and Admin work is built.</strong> What is left is on hold, belongs to the mobile app, or waits for a decision.</p>
+<p>The most useful next step is choosing where the live system will be hosted.</p>
+</div>
+</div></header>
+<nav aria-label="On this page"><div class="wrap"><a href="#numbers">Progress</a><a href="#done">Just finished</a><a href="#left">What is left</a><a href="#decisions">Client decisions</a></div></nav>
+<main class="wrap">
+<section id="numbers"><h2>Progress</h2>
+<div class="table" tabindex="0" role="region" aria-label="Progress"><table><thead><tr><th>List</th><th>Done</th><th>Open</th></tr></thead><tbody>
+<tr><th>SRS v3.1 requirements</th><td>209 of 256</td><td>47</td></tr>
+<tr><th>Phase 2 preparation</th><td>5 of 30</td><td>25</td></tr>
+</tbody></table></div>
+<p>Every row is in the <a href="v3.1-gap-tracker/">v3.1 gap tracker</a>. Phase 2 features themselves are not included.</p></section>
+<section id="done"><h2>Just finished</h2>
+<p>These five pre-launch items make the later move to Phase 2 safer. All are on the demo version.</p>
+<div class="table" tabindex="0" role="region" aria-label="Just finished"><table><thead><tr><th>Item</th><th>What it does</th><th>State</th></tr></thead><tbody>
+<tr><th>Feature switches</th><td>The server refuses a feature that is switched off. The Admin shows who has each feature.</td><td><span class="tag ok">Done</span></td></tr>
+<tr><th>App versions in use</th><td>The Admin shows how many members use each app version.</td><td><span class="tag ok">Done</span></td></tr>
+<tr><th>Unknown values</th><td>Admin lists still load when a new type of value appears.</td><td><span class="tag ok">Done</span></td></tr>
+<tr><th>Migration rehearsal</th><td>A script copies data with personal details masked and times the database changes. Tried on test data; real data comes after hosting is chosen.</td><td><span class="tag ok">Script done</span></td></tr>
+<tr><th>Release checklist</th><td>The steps for releasing Phase 2, in order.</td><td><span class="tag ok">Done</span></td></tr>
+</tbody></table></div></section>
+<section id="left"><h2>What is left</h2>
+<div class="table" tabindex="0" role="region" aria-label="What is left"><table><thead><tr><th>Work</th><th>Who</th><th>State</th></tr></thead><tbody>
+<tr><th>Admin release to the main version</th><td>Project team</td><td><span class="tag mid">Needs approval</span></td></tr>
+<tr><th>Plans and subscriptions</th><td>Client and project team</td><td><span class="tag mid">On hold</span> See <a href="payment-options.html">payment options</a></td></tr>
+<tr><th>Follow feature switches and handle new values in the app</th><td>Mobile app team</td><td><span class="tag mid">Before public release</span></td></tr>
+<tr><th>Targeting data report</th><td>API and Admin</td><td><span class="tag mid">Soon after launch</span></td></tr>
+<tr><th>Keep Phase 2 consents optional</th><td>API and Admin</td><td><span class="tag mid">With the first new consent</span></td></tr>
+</tbody></table></div></section>
+<section id="decisions"><h2>Client decisions</h2>
+<div class="table" tabindex="0" role="region" aria-label="Client decisions"><table><thead><tr><th>Decision</th><th>Why it matters</th></tr></thead><tbody>
+<tr><th>Where the live system is hosted</th><td>Most of the live setup waits for this.</td></tr>
+<tr><th>Final app IDs and who owns the store accounts</th><td>Hard to change after launch.</td></tr>
+<tr><th>Legal texts and consent wording</th><td>Members accept these when they join.</td></tr>
+<tr><th>How long verification documents are kept</th><td>Needed before launch.</td></tr>
+<tr><th>Community and tool rules</th><td>Report threshold, who can post, what the leaderboard covers, and how exact the contraction alert is.</td></tr>
+</tbody></table></div></section>
+</main>
+<footer><div class="wrap">Counts come from the gap tracker on 25 December 2026.</div></footer>
+</body></html>
