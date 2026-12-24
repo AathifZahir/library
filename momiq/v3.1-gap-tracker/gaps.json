@@ -3,7 +3,7 @@
   "title": "MomIQ SRS v3.1 gap tracker (API + Admin)",
   "date": "Updated 2026-12-24",
   "api_hash": "9ae60097 (API origin/dev)",
-  "admin_hash": "e48a73d6 (Admin origin/dev)"
+  "admin_hash": "6d055c81 (Admin origin/dev)"
  },
  "groups": [
   {
@@ -374,19 +374,11 @@
    ]
   },
   {
-   "key": "new-waitlist",
-   "label": "NEW: Waitlist",
-   "path": "NEW /waitlist",
-   "kind": "page",
-   "order": 17,
-   "frames": []
-  },
-  {
    "key": "api:4.1",
    "label": "API only: SRS 4.1",
    "path": "",
    "kind": "api",
-   "order": 18,
+   "order": 17,
    "frames": []
   },
   {
@@ -394,7 +386,7 @@
    "label": "API only: SRS 4.2",
    "path": "",
    "kind": "api",
-   "order": 19,
+   "order": 18,
    "frames": []
   },
   {
@@ -402,7 +394,7 @@
    "label": "API only: SRS 4.3",
    "path": "",
    "kind": "api",
-   "order": 20,
+   "order": 19,
    "frames": []
   },
   {
@@ -410,7 +402,7 @@
    "label": "API only: SRS 4.4",
    "path": "",
    "kind": "api",
-   "order": 21,
+   "order": 20,
    "frames": []
   },
   {
@@ -418,7 +410,7 @@
    "label": "API only: SRS 4.5",
    "path": "",
    "kind": "api",
-   "order": 22,
+   "order": 21,
    "frames": []
   },
   {
@@ -426,7 +418,7 @@
    "label": "API only: SRS 4.6",
    "path": "",
    "kind": "api",
-   "order": 23,
+   "order": 22,
    "frames": []
   },
   {
@@ -434,7 +426,7 @@
    "label": "API only: SRS 4.7",
    "path": "",
    "kind": "api",
-   "order": 24,
+   "order": 23,
    "frames": []
   },
   {
@@ -442,7 +434,7 @@
    "label": "API only: SRS 4.8",
    "path": "",
    "kind": "api",
-   "order": 25,
+   "order": 24,
    "frames": []
   },
   {
@@ -450,7 +442,7 @@
    "label": "API only: SRS 4.9",
    "path": "",
    "kind": "api",
-   "order": 26,
+   "order": 25,
    "frames": []
   },
   {
@@ -458,7 +450,7 @@
    "label": "API only: SRS 4.10",
    "path": "",
    "kind": "api",
-   "order": 27,
+   "order": 26,
    "frames": []
   },
   {
@@ -466,7 +458,7 @@
    "label": "API only: SRS 4.11",
    "path": "",
    "kind": "api",
-   "order": 28,
+   "order": 27,
    "frames": []
   },
   {
@@ -474,7 +466,7 @@
    "label": "API only: SRS 4.12",
    "path": "",
    "kind": "api",
-   "order": 29,
+   "order": 28,
    "frames": []
   },
   {
@@ -482,7 +474,7 @@
    "label": "API only: SRS 4.13",
    "path": "",
    "kind": "api",
-   "order": 30,
+   "order": 29,
    "frames": []
   },
   {
@@ -490,7 +482,7 @@
    "label": "API only: SRS 4.14",
    "path": "",
    "kind": "api",
-   "order": 31,
+   "order": 30,
    "frames": []
   },
   {
@@ -498,7 +490,7 @@
    "label": "API only: SRS 4.15",
    "path": "",
    "kind": "api",
-   "order": 32,
+   "order": 31,
    "frames": []
   },
   {
@@ -506,7 +498,7 @@
    "label": "API only: SRS 4.16",
    "path": "",
    "kind": "api",
-   "order": 33,
+   "order": 32,
    "frames": []
   },
   {
@@ -514,7 +506,7 @@
    "label": "API only: SRS 4.17",
    "path": "",
    "kind": "api",
-   "order": 34,
+   "order": 33,
    "frames": []
   },
   {
@@ -522,7 +514,7 @@
    "label": "API only: SRS 4.18",
    "path": "",
    "kind": "api",
-   "order": 35,
+   "order": 34,
    "frames": []
   },
   {
@@ -530,7 +522,7 @@
    "label": "Data model (section 6)",
    "path": "",
    "kind": "data",
-   "order": 36,
+   "order": 35,
    "frames": []
   }
  ],
@@ -3633,21 +3625,21 @@
    "title": "App-download section and waitlist",
    "srs": "Waitlist capturing emails",
    "api_status": "done",
-   "admin_status": "done",
-   "admin_page": "NEW /waitlist",
+   "admin_status": "n/a",
+   "admin_page": "API only",
    "endpoints": [
     "NEW POST /public/waitlist",
     "NEW GET /admin/waitlist",
     "NEW GET /admin/waitlist/export"
    ],
    "gap": "",
-   "default": "Public throttled POST, idempotent on email, honeypot; admin read-only list + CSV export",
+   "default": "Website sign-ups stay in Zoho CRM, not connected to the Admin for now (decided 2026-12-24)",
    "figma_check": true,
-   "evidence": "git grep waitlist on origin/dev: none | API PR 90: POST /waitlist, GET /admin/waitlist, GET /admin/waitlist/export. The website still has to send sign-ups to it. | Admin #49",
+   "evidence": "git grep waitlist on origin/dev: none | API PR 90: POST /waitlist, GET /admin/waitlist, GET /admin/waitlist/export. Not used for now. | Admin #49 added the page, Admin #60 removed it.",
    "source": "4.14-4.18",
-   "group": "new-waitlist",
+   "group": "api:4.14",
    "sub": "",
-   "is_new_page": true,
+   "is_new_page": false,
    "figma_url": "",
    "figma_refs": []
   },
