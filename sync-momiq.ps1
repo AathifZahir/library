@@ -5,6 +5,7 @@ $repo = $PSScriptRoot
 $dst  = Join-Path $repo 'momiq'
 
 Copy-Item (Join-Path $src 'srs-v1-status.html') $dst -Force
+Copy-Item (Join-Path $src 'payment-options.html') $dst -Force
 $gt = Join-Path $dst 'v2.1-gap-tracker'
 if (Test-Path $gt) { Remove-Item $gt -Recurse -Force }
 Copy-Item (Join-Path $src 'v2.1-gap-tracker') $gt -Recurse -Force
