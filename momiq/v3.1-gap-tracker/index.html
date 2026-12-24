@@ -23,6 +23,7 @@ input,select,button{font:inherit;padding:6px 9px;border:1px solid var(--line);bo
 .id{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent)}.ttl{font-weight:600}
 .b{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px}
 .s-done{background:var(--ok-soft);color:var(--ok)}.s-partial{background:var(--warn-soft);color:var(--warn)}.s-missing{background:var(--bad-soft);color:var(--bad)}.s-na{background:var(--idle-soft);color:var(--idle)}
+.p2{background:var(--v3-soft);color:var(--v3)}
 .w-both{background:var(--bad-soft);color:var(--bad)}.w-admin{background:var(--warn-soft);color:var(--warn)}.w-done{background:var(--ok-soft);color:var(--ok)}
 .kv{display:grid;grid-template-columns:90px 1fr;gap:2px 10px;font-size:13px}.kv>div:nth-child(odd){color:var(--muted);font-size:12px}
 .ev{font-size:11px;color:var(--muted)}.fl{color:var(--v3);font-weight:600;font-size:12px}
@@ -34,13 +35,15 @@ a{color:var(--accent)}.legend{display:flex;flex-wrap:wrap;gap:6px;align-items:ce
 <header>
 <h1 id="t">MomIQ SRS v3.1 gap tracker (API + Admin)</h1>
 <div class="muted" id="meta"></div>
-<div class="legend" style="margin-top:8px"><span class="b s-done">done</span><span class="b s-partial">partial</span><span class="b s-missing">missing</span><span class="b s-na">n/a</span><span><code class="new">NEW /path</code> = endpoint to add</span><span class="fl">Figma check</span> = verify against Figma</div>
+<div class="legend" style="margin-top:8px"><span class="b s-done">done</span><span class="b s-partial">partial</span><span class="b s-missing">missing</span><span class="b s-na">n/a</span><span><code class="new">NEW /path</code> = endpoint to add</span><span class="fl">Figma check</span> = verify against Figma<span class="b p2">Phase 2 prep</span> = work that makes the move from Phase 1 to Phase 2 easier</div>
 <div class="muted" style="margin-top:6px">Statuses are pragmatic, read from the code at the original baseline and updated as work was merged; some rows are marked unverified in their evidence and gap text. Work is organised page by page, in admin sidebar order.</div>
 </header>
 <div class="sum" id="sum"></div>
 <div class="bar">
 <input id="q" placeholder="Search id, title, endpoint, text" size="28">
 <select id="fs" aria-label="Show rows"><option value="all">All rows</option><option value="open">Open</option><option value="done">Done</option><option value="progress">In progress</option><option value="skip">Skipped</option><option value="api">API missing/partial</option><option value="admin">Admin missing/partial</option><option value="fig">Figma check only</option></select>
+<select id="ft" aria-label="Work type"><option value="">All work</option><option value="srs">SRS v3.1 gaps</option><option value="phase2">Phase 2 preparation</option></select>
+<select id="fo" aria-label="Owner"><option value="">All owners</option><option>API + Admin</option><option>App team</option><option>Servers</option><option>Client</option></select>
 <select id="fsec" aria-label="SRS section"><option value="">All SRS sections</option></select>
 <button id="exp">Export local edits (JSON)</button><button id="col">Collapse all</button><button id="opn">Expand all</button><span class="muted" id="shown" aria-live="polite"></span>
 </div>
@@ -55,8 +58,9 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function save(){try{localStorage.setItem(KEY,JSON.stringify(E))}catch(e){}}
 function bad(s){return s==='missing'||s==='partial'}
 function badge(l,s){return '<span class="b s-'+(s==='n/a'?'na':s)+'">'+l+': '+s+'</span>'}
-function prog(r){return (E[r.id]||{}).p||(bad(r.api_status)||bad(r.admin_status)?'todo':'done')}
-function work(g){var o=g.filter(function(r){var p=prog(r);return p!=='done'&&p!=='skip'}),a=o.some(function(r){return bad(r.api_status)}),m=o.some(function(r){return bad(r.admin_status)});return a&&m?['Open: API + Admin','both']:a?['Open: API','admin']:m?['Open: Admin only','admin']:o.length?['Open','admin']:['Done','done']}
+function prog(r){return (E[r.id]||{}).p||r.progress||(bad(r.api_status)||bad(r.admin_status)?'todo':'done')}
+function isP2(r){return r.track==='phase2'}
+function work(g){var o=g.filter(function(r){var p=prog(r);return p!=='done'&&p!=='skip'});if(g.length&&isP2(g[0]))return o.length?['Open: '+o.length,'admin']:['Done','done'];var a=o.some(function(r){return bad(r.api_status)}),m=o.some(function(r){return bad(r.admin_status)});return a&&m?['Open: API + Admin','both']:a?['Open: API','admin']:m?['Open: Admin only','admin']:o.length?['Open','admin']:['Done','done']}
 D.meta&&(document.getElementById('meta').innerHTML=esc(D.meta.date)+' &middot; baseline: <code>'+esc(D.meta.api_hash)+'</code> <code>'+esc(D.meta.admin_hash)+'</code>');
 var secs={};D.gaps.forEach(function(r){secs[r.section]=1});
 Object.keys(secs).sort(function(a,b){return parseFloat(a.replace('.','.'))-parseFloat(b)||a.localeCompare(b,undefined,{numeric:true})}).forEach(function(s){var o=document.createElement('option');o.value=o.textContent=s;document.getElementById('fsec').appendChild(o)});
@@ -64,29 +68,32 @@ function epHtml(a){return (a||[]).map(function(e){return '<code class="'+(/^NEW\
 function pass(r){
  var q=document.getElementById('q').value.toLowerCase(),fs=document.getElementById('fs').value,sc=document.getElementById('fsec').value,e=E[r.id]||{};
  if(sc&&r.section!==sc)return false;
+ var ft=document.getElementById('ft').value,fo=document.getElementById('fo').value;
+ if((ft==='phase2'&&!isP2(r))||(ft==='srs'&&isP2(r)))return false;
+ if(fo&&r.owner!==fo)return false;
  var p=prog(r);
  if(fs==='open'&&p!=='todo'&&p!=='in progress')return false;
  if((fs==='done'||fs==='skip')&&p!==fs)return false;if(fs==='progress'&&p!=='in progress')return false;
  if(fs==='api'&&!bad(r.api_status))return false;if(fs==='admin'&&!bad(r.admin_status))return false;
  if(fs==='fig'&&!(r.figma_check||(r.figma_refs||[]).length))return false;
- if(q&&JSON.stringify([r.id,r.title,r.srs,r.gap,r['default'],r.endpoints,r.evidence,r.admin_page,e.n]).toLowerCase().indexOf(q)<0)return false;return true}
+ if(q&&JSON.stringify([r.id,r.title,r.srs,r.gap,r['default'],r.endpoints,r.evidence,r.admin_page,r.owner,r.when,e.n]).toLowerCase().indexOf(q)<0)return false;return true}
 function rowHtml(r){var e=E[r.id]||{},p=prog(r);
- var h='<div class="row'+(p==='done'?' p-done':'')+'" id="'+esc(r.id)+'"><div class="top"><span class="id">'+esc(r.id)+'</span><span class="ttl">'+esc(r.title)+'</span><span class="tag">SRS '+esc(r.section)+'</span>'+badge('API',r.api_status)+badge('Admin',r.admin_status)+(r.is_new_page?'<span class="b s-partial">NEW page</span>':'')+(r.sub?'<span class="tag">'+esc(r.sub)+'</span>':'')+((r.figma_check||(r.figma_refs||[]).length)?'<span class="fl">Figma check'+((r.figma_refs||[]).length?' ('+r.figma_refs.join(', ')+')':'')+'</span>':'')+(r.figma_url?'<a href="'+esc(r.figma_url)+'" target="_blank" rel="noopener">Figma</a>':'')+'</div><div class="kv">';
+ var h='<div class="row'+(p==='done'?' p-done':'')+'" id="'+esc(r.id)+'"><div class="top"><span class="id">'+esc(r.id)+'</span><span class="ttl">'+esc(r.title)+'</span><span class="tag">SRS '+esc(r.section)+'</span>'+(isP2(r)?'<span class="b p2">Phase 2 prep</span>'+(r.owner?'<span class="tag">'+esc(r.owner)+'</span>':'')+(r.when?'<span class="tag">'+esc(r.when)+'</span>':''):'')+(isP2(r)&&r.api_status==='n/a'?'':badge('API',r.api_status))+(isP2(r)&&r.admin_status==='n/a'?'':badge('Admin',r.admin_status))+(r.is_new_page?'<span class="b s-partial">NEW page</span>':'')+(r.sub?'<span class="tag">'+esc(r.sub)+'</span>':'')+((r.figma_check||(r.figma_refs||[]).length)?'<span class="fl">Figma check'+((r.figma_refs||[]).length?' ('+r.figma_refs.join(', ')+')':'')+'</span>':'')+(r.figma_url?'<a href="'+esc(r.figma_url)+'" target="_blank" rel="noopener">Figma</a>':'')+'</div><div class="kv">';
  h+='<div>SRS</div><div>'+esc(r.srs)+'</div>';
  if(r.endpoints&&r.endpoints.length)h+='<div>Endpoints</div><div>'+epHtml(r.endpoints)+'</div>';
  if(r.gap)h+='<div>Gap</div><div>'+esc(r.gap)+'</div>';
- if(r['default'])h+='<div>Default</div><div>'+esc(r['default'])+'</div>';
+ if(r['default'])h+='<div>'+(isP2(r)?'Done when':'Default')+'</div><div>'+esc(r['default'])+'</div>';
  if(r.evidence)h+='<div>Evidence</div><div class="ev">'+esc(r.evidence)+'</div>';
  h+='</div><div class="ed"><select data-id="'+esc(r.id)+'" class="pg">'+['todo','in progress','done','skip'].map(function(o){return '<option value="'+o+'"'+(o===p?' selected':'')+'>'+(o==='todo'?'open':o)+'</option>'}).join('')+'</select><input type="text" class="nt" data-id="'+esc(r.id)+'" placeholder="Note" value="'+esc(e.n||'')+'"></div></div>';return h}
 function render(){
- var out=document.getElementById('out'),h='',tot={n:0},c={am:0,pd:0,po:0},shown=0;
- D.gaps.forEach(function(r){tot.n++;if(r.api_status==='missing')c.am++;if(r.api_status==='partial')c.ap=(c.ap||0)+1;if(r.admin_status==='missing')c.dm=(c.dm||0)+1;if(r.admin_status==='partial')c.dp=(c.dp||0)+1;var p=prog(r);if(p==='done')c.pd++;if(p==='todo'||p==='in progress')c.po++});
- document.getElementById('sum').innerHTML=[['Gap rows',tot.n],['Done',c.pd],['Open',c.po],['API missing',c.am],['API partial',c.ap||0],['Admin missing',c.dm||0],['Admin partial',c.dp||0],['Figma findings',D.figma.length]].map(function(x){return '<div class="card"><b>'+x[0+1]+'</b><span>'+x[0]+'</span></div>'}).join('');
+ var out=document.getElementById('out'),h='',tot={n:0,s:0},c={am:0,pd:0,po:0,xd:0,xo:0},shown=0;
+ D.gaps.forEach(function(r){tot.n++;var p=prog(r);if(isP2(r)){if(p==='done')c.xd++;if(p==='todo'||p==='in progress')c.xo++;return}tot.s++;if(r.api_status==='missing')c.am++;if(r.api_status==='partial')c.ap=(c.ap||0)+1;if(r.admin_status==='missing')c.dm=(c.dm||0)+1;if(r.admin_status==='partial')c.dp=(c.dp||0)+1;if(p==='done')c.pd++;if(p==='todo'||p==='in progress')c.po++});
+ document.getElementById('sum').innerHTML=[['Gap rows',tot.s],['Done',c.pd],['Open',c.po],['API missing',c.am],['API partial',c.ap||0],['Admin missing',c.dm||0],['Admin partial',c.dp||0],['Figma findings',D.figma.length],['Phase 2 prep open',c.xo],['Phase 2 prep done',c.xd]].map(function(x){return '<div class="card"><b>'+x[0+1]+'</b><span>'+x[0]+'</span></div>'}).join('');
  D.groups.forEach(function(g){
   var all=D.gaps.filter(function(r){return r.group===g.key}),rows=all.filter(pass).sort(function(a,b){return (a.sub||'').localeCompare(b.sub||'')});
   var figs=D.figma.filter(function(f){return f.group===g.key});
   if(!all.length&&!figs.length&&!g.frames.length)return;
-  var filtered=document.getElementById('fs').value!=='all'||document.getElementById('q').value||document.getElementById('fsec').value;
+  var filtered=document.getElementById('fs').value!=='all'||document.getElementById('q').value||document.getElementById('fsec').value||document.getElementById('ft').value||document.getElementById('fo').value;
   if(!rows.length&&filtered)return;
   shown+=rows.length;
   var w=work(all),cnt=function(k,s){return all.filter(function(r){return r[k]===s}).length};
@@ -99,9 +106,10 @@ function render(){
 document.getElementById('out').addEventListener('click',function(e){var g=e.target.closest('.gh');if(g&&!e.target.closest('a')){var k=g.getAttribute('data-g');collapsed[k]=!collapsed[k];g.nextSibling.hidden=collapsed[k]}});
 document.getElementById('out').addEventListener('change',function(e){var t=e.target;if(t.classList.contains('pg')){(E[t.dataset.id]=E[t.dataset.id]||{}).p=t.value;save();render()}});
 document.getElementById('out').addEventListener('input',function(e){var t=e.target;if(t.classList.contains('nt')){(E[t.dataset.id]=E[t.dataset.id]||{}).n=t.value;save()}});
-['q','fs','fsec'].forEach(function(i){document.getElementById(i).addEventListener('input',render)});
+['q','fs','fsec','ft','fo'].forEach(function(i){document.getElementById(i).addEventListener('input',render)});
 document.getElementById('col').onclick=function(){D.groups.forEach(function(g){collapsed[g.key]=true});render()};
 document.getElementById('opn').onclick=function(){collapsed={};render()};
 document.getElementById('exp').onclick=function(){var b=new Blob([JSON.stringify(E,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='v3.1-gap-tracker-edits.json';a.click()};
+if(location.hash==='#phase2')document.getElementById('ft').value='phase2';
 render()})();
 </script></body></html>
