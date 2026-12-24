@@ -41,6 +41,7 @@ thead th{background:var(--tint);font-size:.88rem}
 dl{display:grid;grid-template-columns:120px 1fr;gap:8px 16px;margin:0;font-size:.95rem}
 dt{font-weight:600}dd{margin:0}
 .src{font-size:.9rem;margin:16px 0 0}
+.refs{margin:8px 0 24px;padding-left:36px;font-size:.95rem}.refs li{margin-bottom:4px}
 footer{margin-top:40px;padding:24px 0 48px;border-top:1px solid var(--line);font-size:.9rem;color:var(--soft)}
 @media(max-width:760px){.flow{grid-template-columns:1fr 1fr}.route{padding:18px}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:10px}}
 @media(max-width:440px){.flow{grid-template-columns:1fr}}
@@ -60,7 +61,7 @@ footer{margin-top:40px;padding:24px 0 48px;border-top:1px solid var(--line);font
 </div></header>
 
 <nav aria-label="On this page"><div class="wrap">
-<a href="#compare">Compare</a><a href="#providers">Each provider</a><a href="#routes">Payment routes</a><a href="#trial">Free trial</a><a href="#choose">Which to choose</a><a href="#confirm">To confirm</a>
+<a href="#compare">Compare</a><a href="#providers">Each provider</a><a href="#routes">Payment routes</a><a href="#trial">Free trial</a><a href="#choose">Which to choose</a><a href="#confirm">To confirm</a><a href="#references">References</a>
 </div></nav>
 
 <main class="wrap">
@@ -73,7 +74,7 @@ footer{margin-top:40px;padding:24px 0 48px;border-top:1px solid var(--line);font
 <tr><th><a href="#google">Play Store</a></th><td><span class="tag ok">Yes, Android</span></td><td>Not used</td><td>15%</td><td>Yes, by Google</td></tr>
 <tr><th><a href="#payhere">PayHere</a></th><td><span class="tag no">No</span></td><td><span class="tag ok">Yes</span></td><td>Rs 3,990 a month + 2.99%</td><td>Yes, on the Plus plan</td></tr>
 <tr><th><a href="#webxpay">WebXPay</a></th><td><span class="tag no">No</span></td><td><span class="tag mid">Yes, check renewals</span></td><td>Ask for a quote</td><td>Not confirmed</td></tr>
-<tr><th><a href="#onepay">OnePay</a></th><td><span class="tag no">No</span></td><td><span class="tag ok">Yes</span></td><td>Rs 1,500 setup; card fee to confirm</td><td>Yes, if enabled on the account</td></tr>
+<tr><th><a href="#onepay">OnePay</a></th><td><span class="tag no">No</span></td><td><span class="tag ok">Yes</span></td><td>About Rs 1,500 setup. Plans from Rs 499 a month + 3.5%</td><td>Yes, through its subscription service</td></tr>
 <tr><th><a href="#bank">Bank gateway</a></th><td><span class="tag no">No</span></td><td><span class="tag mid">Yes, check renewals</span></td><td>Ask for a quote</td><td>Depends on the bank</td></tr>
 </tbody></table></div>
 </section>
@@ -84,14 +85,14 @@ footer{margin-top:40px;padding:24px 0 48px;border-top:1px solid var(--line);font
 <article class="route" id="apple">
 <div class="top"><h3>If App Store is selected</h3><span class="tag ok">iPhone, inside the app</span></div>
 <ol class="flow"><li>She taps Upgrade in the app</li><li>Apple's payment sheet opens</li><li>Apple charges her and tells MomIQ</li><li>Paid features unlock</li></ol>
-<dl><dt>Renewals</dt><dd>Apple charges her automatically and handles failed payments.</dd><dt>Cancel</dt><dd>In Apple's subscription settings. The app can open that page.</dd><dt>Refunds</dt><dd>Apple decides.</dd><dt>Watch out</dt><dd>Sri Lankan buyers appear to be charged in USD. The app cannot mention or link to website payment.</dd></dl>
+<dl><dt>Renewals</dt><dd>Apple charges her automatically and handles failed payments.</dd><dt>Cancel</dt><dd>In Apple's subscription settings. The app can open that page.</dd><dt>Refunds</dt><dd>Apple decides.</dd><dt>Watch out</dt><dd>Apple lists Sri Lanka under USD, so expect dollar prices. The app cannot link to website payment or tell users to pay there. The 15% rate needs enrolment and app income of no more than USD 1 million a year.</dd></dl>
 <p class="src"><a href="https://developer.apple.com/app-store/review/guidelines/">Apple rules</a> · <a href="https://developer.apple.com/app-store/small-business-program/">Apple 15% programme</a></p>
 </article>
 
 <article class="route" id="google">
 <div class="top"><h3>If Play Store is selected</h3><span class="tag ok">Android, inside the app</span></div>
 <ol class="flow"><li>She taps Upgrade in the app</li><li>Google's payment sheet opens</li><li>Google charges her and tells MomIQ</li><li>Paid features unlock</li></ol>
-<dl><dt>Renewals</dt><dd>Google charges her automatically and handles failed payments.</dd><dt>Cancel</dt><dd>In Google Play. She keeps access until the paid period ends.</dd><dt>Refunds</dt><dd>MomIQ can refund. Google may also refund under its own policy.</dd><dt>Watch out</dt><dd>More payment choice is due in the rest of the world by 30 September 2027. The fee for Sri Lanka is not published yet.</dd></dl>
+<dl><dt>Renewals</dt><dd>Google charges her automatically and handles failed payments.</dd><dt>Cancel</dt><dd>In Google Play. She keeps access until the paid period ends.</dd><dt>Refunds</dt><dd>MomIQ can refund. Google may also refund under its own policy.</dd><dt>Watch out</dt><dd>An app that sells through Google Play cannot send users to another payment method. Google plans to allow more choice in the rest of the world by 30 September 2027, but does not name Sri Lanka or publish a fee for it.</dd></dl>
 <p class="src"><a href="https://support.google.com/googleplay/android-developer/answer/9858738">Google payment rules</a> · <a href="https://support.google.com/googleplay/android-developer/answer/112622">Google fees</a> · <a href="https://support.google.com/googleplay/android-developer/answer/16954621">Upcoming changes</a></p>
 </article>
 
@@ -111,15 +112,15 @@ footer{margin-top:40px;padding:24px 0 48px;border-top:1px solid var(--line);font
 
 <article class="route" id="onepay">
 <div class="top"><h3>If OnePay is selected</h3><span class="tag mid">Website only</span></div>
-<ol class="flow"><li>She signs in on the MomIQ website</li><li>She saves her card and confirms with a code</li><li>MomIQ charges the saved card through OnePay</li><li>Paid features unlock in the app</li></ol>
-<dl><dt>Renewals</dt><dd>Later charges can skip the code if OnePay enables this on the account.</dd><dt>Cancel</dt><dd>MomIQ stops charging and deletes the saved card.</dd><dt>Watch out</dt><dd>MomIQ may have to build renewal dates and retries. Confirm the card fee first.</dd></dl>
+<ol class="flow"><li>She signs in on the MomIQ website</li><li>She saves her card and confirms with a code</li><li>OnePay charges the card and tells MomIQ</li><li>Paid features unlock in the app</li></ol>
+<dl><dt>Renewals</dt><dd>OnePay charges the saved card each period. If a payment fails, MomIQ must ask her to pay or change her card. After 7 days unpaid, the subscription is cancelled.</dd><dt>Cancel</dt><dd>MomIQ can cancel at once or at the end of the paid period.</dd><dt>Refunds</dt><dd>MomIQ can send full or partial refunds through OnePay.</dd><dt>Watch out</dt><dd>American Express, Discover and Diners cards cost 3.5% more, and foreign payments 1.5% more. Confirm the plan fee and that automatic charges are enabled on the account.</dd></dl>
 <p class="src"><a href="https://docs.onepay.lk/blogs/card-on-file">OnePay saved cards</a> · <a href="https://onepay.lk/pricing">OnePay pricing</a></p>
 </article>
 
 <article class="route" id="bank">
 <div class="top"><h3>If a bank gateway is selected</h3><span class="tag mid">Website only</span></div>
 <ol class="flow"><li>She signs in on the MomIQ website</li><li>She pays on the bank's card page</li><li>The bank confirms the payment</li><li>Paid features unlock in the app</li></ol>
-<dl><dt>Renewals</dt><dd>Ask the bank. Little is published about automatic charges.</dd><dt>Watch out</dt><dd>Setup fees, yearly fees or a deposit may apply. Technical guides are not public, so the work is hard to estimate.</dd></dl>
+<dl><dt>Renewals</dt><dd>Ask the bank. Little is published about automatic charges.</dd><dt>Watch out</dt><dd>Seylan, for example, lists setup, yearly and per-payment fees, and may ask for a deposit. We found no public technical guide, so the work is hard to estimate.</dd></dl>
 <p class="src"><a href="https://seylan.lk/digital-banking/internet-payment-gateway">Example: Seylan gateway</a></p>
 </article>
 </section>
@@ -131,14 +132,14 @@ footer{margin-top:40px;padding:24px 0 48px;border-top:1px solid var(--line);font
 <thead><tr><th>Route</th><th>How it works</th><th>Allowed</th><th>Main drawback</th></tr></thead>
 <tbody>
 <tr><th>1. App Store and Play Store</th><td>She pays inside the app on either phone</td><td><span class="tag ok">Yes</span></td><td>About 15% fee</td></tr>
-<tr><th>2. Stores plus website</th><td>She pays in the app, or on the website through a local gateway</td><td><span class="tag ok">Yes</span></td><td>Two payment systems. The iPhone app cannot mention the website</td></tr>
-<tr><th>3. App Store for iPhone, website for Android</th><td>The Android app sells nothing and has no payment link</td><td><span class="tag ok">Yes</span></td><td>More steps for Android users, and two payment systems</td></tr>
+<tr><th>2. Stores plus website</th><td>She pays in the app, or on the website through a local gateway</td><td><span class="tag ok">Yes</span></td><td>Two payment systems. Neither app can send users to the website to pay</td></tr>
+<tr><th>3. App Store for iPhone, website for Android</th><td>The Android app sells nothing. It can say that plans are on the website, but cannot link to it</td><td><span class="tag ok">Yes</span></td><td>More steps for Android users, and two payment systems</td></tr>
 <tr><th>4. Website only</th><td>Everyone pays through a local gateway</td><td><span class="tag mid">Android only</span></td><td>On iPhone, the plan must also be sold through Apple</td></tr>
 <tr><th>5. One-time pass</th><td>She buys a fixed time, such as 3 months, through the stores</td><td><span class="tag ok">Yes</span></td><td>She must buy again when it ends</td></tr>
 <tr><th>6. Free first, charge later</th><td>Launch without payments and add a route later</td><td><span class="tag ok">Yes</span></td><td>No plan income at first</td></tr>
-<tr><th>7. Brands pay</th><td>Mothers use everything free. Brands are billed outside the app</td><td><span class="tag ok">Yes</span></td><td>Depends on brand interest. Health data must not be used for ads</td></tr>
+<tr><th>7. Brands pay</th><td>Mothers use everything free. Brands are billed outside the app</td><td><span class="tag ok">Yes</span></td><td>Depends on brand interest. Apple bans using health data to target ads</td></tr>
 <tr><th>8. An organisation pays</th><td>An employer or hospital buys access for a group</td><td><span class="tag mid">Check each deal</span></td><td>Apple limits this to employees or students. No clear Google rule was found</td></tr>
-<tr><th>9. Real services or products</th><td>A one-to-one consultation or a packed hospital bag, paid by local gateway in the app</td><td><span class="tag ok">Yes</span></td><td>Cannot unlock the Paid plan</td></tr>
+<tr><th>9. Real services or products</th><td>A live one-to-one consultation or a packed hospital bag, paid by local gateway in the app</td><td><span class="tag ok">Yes</span></td><td>Cannot unlock the Paid plan</td></tr>
 </tbody></table></div>
 </section>
 
@@ -159,7 +160,7 @@ footer{margin-top:40px;padding:24px 0 48px;border-top:1px solid var(--line);font
 <thead><tr><th>If you want</th><th>Choose</th></tr></thead>
 <tbody>
 <tr><td>The least work on both iPhone and Android</td><td><strong>Route 1</strong>, App Store and Play Store</td></tr>
-<tr><td>Local cards and prices in LKR</td><td><strong>Route 2 or 3</strong>, with PayHere on the website</td></tr>
+<tr><td>Local cards and prices in LKR</td><td><strong>Route 2 or 3</strong>, with PayHere or OnePay on the website</td></tr>
 <tr><td>To use WebXPay</td><td><strong>Route 2 or 3</strong>, once WebXPay confirms automatic renewals</td></tr>
 <tr><td>No automatic renewals</td><td><strong>Route 5</strong>, one-time pass</td></tr>
 <tr><td>To launch as soon as possible</td><td><strong>Route 6</strong>, free first</td></tr>
@@ -174,10 +175,53 @@ footer{margin-top:40px;padding:24px 0 48px;border-top:1px solid var(--line);font
 <li>The plan price, and whether it is monthly.</li>
 <li>The lowest price and currency each store allows for Sri Lanka.</li>
 <li>WebXPay: fees, and whether a saved card can be charged without the mother present.</li>
-<li>OnePay and banks: card fee, monthly or yearly fees, and support for renewals.</li>
+<li>OnePay: the plan fees, and automatic charges on the account.</li>
+<li>Banks: all fees, and support for renewals.</li>
+<li>Google: when more payment choice reaches Sri Lanka, and the fee.</li>
 <li>Whether debit cards from the main Sri Lankan banks work for automatic payments.</li>
 <li>Tax on plan income, with an accountant.</li>
 </ul>
+</section>
+
+<section id="references">
+<h2>References</h2>
+<p class="soft">Official pages used for this summary, checked on 24 December 2026.</p>
+<h3>Apple App Store</h3>
+<ol start="1" class="refs">
+<li><a href="https://developer.apple.com/app-store/review/guidelines/">App Review Guidelines</a>: payment rules, organisation sales, services, health data in ads</li>
+<li><a href="https://developer.apple.com/app-store/small-business-program/">Small Business Program</a>: 15% rate and who qualifies</li>
+<li><a href="https://developer.apple.com/app-store/subscriptions/">Subscriptions</a>: renewals, failed payments, cancelling</li>
+<li><a href="https://support.apple.com/en-us/118223">Request a refund</a>: how Apple handles refunds</li>
+<li><a href="https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/auto-renewable-subscription-price-increase-thresholds/">Subscription price table</a>: Sri Lanka listed under USD</li>
+<li><a href="https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-types/">In-app purchase types</a>: fixed-time passes that do not renew</li>
+</ol>
+<h3>Google Play</h3>
+<ol start="7" class="refs">
+<li><a href="https://support.google.com/googleplay/android-developer/answer/9858738">Payments policy</a>: what must use Google payments</li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/10281818">Payments policy questions</a>: apps that sell nothing, one-to-one services</li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/112622">Service fees</a>: 15% on subscriptions</li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/16954621">Upcoming changes</a>: payment choice and dates by region</li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/13821247">Other billing programmes</a>: countries included today</li>
+<li><a href="https://support.google.com/googleplay/answer/143779">Paid app countries</a>: Sri Lanka is listed</li>
+<li><a href="https://developer.android.com/google/play/billing/lifecycle/subscriptions">Subscription lifecycle</a>: renewals, failed payments, access after cancelling</li>
+<li><a href="https://support.google.com/googleplay/android-developer/answer/2741495">Developer refunds</a>: refunds sent by the app owner</li>
+<li><a href="https://support.google.com/googleplay/answer/2479637">Google Play refunds</a>: refunds given by Google</li>
+</ol>
+<h3>Sri Lankan providers</h3>
+<ol start="16" class="refs">
+<li><a href="https://support.payhere.lk/limits-and-fees">PayHere limits and fees</a>: plans and card fees</li>
+<li><a href="https://support.payhere.lk/api-&amp;-mobile-sdk/recurring-api">PayHere recurring payments</a>: renewals and retries</li>
+<li><a href="https://support.payhere.lk/api-&amp;-mobile-sdk/subscription-manager-api">PayHere subscription manager</a>: cancelling</li>
+<li><a href="https://support.payhere.lk/api-&amp;-mobile-sdk/refund-api">PayHere refunds</a>: sending refunds</li>
+<li><a href="https://developers.webxpay.com/Guides/Tokenize-Integration/tokenize.html">WebXPay saved cards</a>: saving, charging and removing cards</li>
+<li><a href="https://onepay.lk/pricing">OnePay pricing</a>: setup fee and extra card fees</li>
+<li><a href="https://docs.onepay.lk/guide/getting-started">OnePay getting started</a>: monthly plans and card fees</li>
+<li><a href="https://docs.onepay.lk/api-documentation/v4/recurring-billing">OnePay recurring billing</a>: automatic charges</li>
+<li><a href="https://docs.onepay.lk/api-documentation/v4/subscriptions">OnePay subscriptions</a>: failed payments and cancelling</li>
+<li><a href="https://docs.onepay.lk/blogs/card-on-file">OnePay saved cards</a>: charges without a code</li>
+<li><a href="https://docs.onepay.lk/api-documentation/refund">OnePay refunds</a>: full and partial refunds</li>
+<li><a href="https://seylan.lk/digital-banking/internet-payment-gateway">Seylan payment gateway</a>: types of fees</li>
+</ol>
 </section>
 </main>
 
